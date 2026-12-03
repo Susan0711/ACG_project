@@ -1,4 +1,5 @@
 #include "materials/material.h"
+#include "materials/fresnel.h"
 #include <algorithm>
 #include <stdexcept>
 
@@ -130,11 +131,14 @@ BSDFEvaluation evaluate_bsdf(const Material& material, const Ray& incident, cons
     return {diffuse_weight(material, hit, cosine) * (1.0 / pi), cosine / pi};
 }
 double fresnel(double c,double ei,double et) {
-    c=std::clamp(c,0.0,1.0);
-    double st2=(ei/et)*(ei/et)*(1-c*c);
-    if(st2>=1)return 1;
-    double ct=std::sqrt(1-st2),rs=(ei*c-et*ct)/(ei*c+et*ct),rp=(et*c-ei*ct)/(et*c+ei*ct);
-    return (rs*rs+rp*rp)*0.5;
+    return dielectric_fresnel(c, ei, et);
+}
+double Material::interaction_alpha(const HitRecord& hit, const Ray& ray) const {
+    if (is_null_interface()) return 0;
+    const double coverage = alpha(hit.uv);
+    if (kind != Kind::thin_glass) return coverage;
+    const double cosine = std::abs(hit.outward_normal.dot(ray.direction.normalized()));
+    return coverage * thin_glass_reflectance(cosine, ior);
 }
 double Material::ior_at(Wavelength band) const {
     if (cauchy_b == 0 || band == Wavelength::green) return ior;
@@ -172,8 +176,10 @@ BSDFSample sample_bsdf(const Material& m,const Ray& ray,const HitRecord& h,Sampl
         if (bsdf.pdf <= 0) return {wi, {}, 0, false};
         return {wi, bsdf.value * (n.dot(wi) / bsdf.pdf), bsdf.pdf, false};
     }
+    // Straight-through thin-glass paths already continued at the coverage test.
+    if (m.kind == Kind::thin_glass) n = h.outward_normal;
     Vec3 reflection=(d-n*(2*d.dot(n))).normalized();
-    if(m.kind==Kind::mirror)return {reflection,m.color,1,true};
+    if(m.kind==Kind::mirror || m.kind==Kind::thin_glass)return {reflection,m.color,1,true};
     if(m.kind==Kind::glass) {
         const double index = m.ior_at(band);
         const double ei = h.front_face ? 1 : index, et = h.front_face ? index : 1;

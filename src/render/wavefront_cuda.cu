@@ -85,7 +85,7 @@ __global__ void classify(SceneView s,Frame f,const int* ids,Path* paths,const fp
         return;
     }
     p.cone+=f.spread*distance*speed;
-    const float alpha=fp32::surface_alpha(s.geo.shadow,s.geo.spheres,query,hit);
+    const float alpha=fp32::surface_alpha(s.geo,query,hit);
     if(!(alpha>=0 && alpha<=1)) { atomicExch(&counts->error,1); return; }
     if(alpha<1 && (alpha==0 || p.rng.next()>=alpha)) {
         if(++p.crossings>4096) { atomicExch(&counts->error,2); return; }

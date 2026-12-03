@@ -129,11 +129,7 @@ __device__ inline Evaluation evaluate_bsdf(const BSDFMaterial& material, const f
     return {diffuse_weight(material, hit, cosine) * (1.0f / pi), cosine / pi};
 }
 __device__ inline float fresnel(float c,float ei,float et) {
-    c=clamp(c,0.0f,1.0f);
-    float st2=(ei/et)*(ei/et)*(1-c*c);
-    if(st2>=1)return 1;
-    float ct=sqrtf(1-st2),rs=(ei*c-et*ct)/(ei*c+et*ct),rp=(et*c-ei*ct)/(et*c+ei*ct);
-    return (rs*rs+rp*rp)*0.5f;
+    return dielectric_fresnel(c, ei, et);
 }
 __device__ inline float BSDFMaterial::ior_at(Wavelength band) const {
     if (cauchy_b == 0 || band == Wavelength::green) return ior;
@@ -174,8 +170,9 @@ __device__ inline Scatter sample_bsdf(const BSDFMaterial& m,const fp32::Ray& ray
         return {wi, diffuse_weight(m, h, cosine), cosine / pi, false};
     }
     if (m.kind == Kind::principled) return sample_principled(m,d,h,rng);
+    if (m.kind == Kind::thin_glass) n = h.outward_normal;
     V reflection=(d-n*(2*d.dot(n))).normalized();
-    if(m.kind==Kind::mirror)return {reflection,m.color,1,true};
+    if(m.kind==Kind::mirror || m.kind==Kind::thin_glass)return {reflection,m.color,1,true};
     if(m.kind==Kind::glass) {
         const float index = m.ior_at(band);
         const float ei = h.front_face ? 1 : index, et = h.front_face ? index : 1;

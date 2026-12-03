@@ -37,9 +37,17 @@ std::shared_ptr<const Texture> read_data_map(const nlohmann::json& entry, const 
 Material read_material(const nlohmann::json& entry, const std::filesystem::path& scene_directory) {
     const auto type = entry.at("type").get<std::string>();
     Material material;
-    if (type == "glass") {
-        json_fields::expect_fields(entry, {"type", "ior", "cauchy_b", "opacity", "opacity_map"});
-        material.kind = Kind::glass;
+    if (type == "glass" || type == "thin_glass") {
+        if (type == "thin_glass") {
+            json_fields::expect_fields(entry, {"type", "ior", "color", "opacity", "opacity_map"});
+            material.kind = Kind::thin_glass;
+            material.color = entry.contains("color") ? json_fields::rgb(entry, "color") : Vec3{1,1,1};
+            if (std::max({material.color.x, material.color.y, material.color.z}) > 1)
+                throw std::runtime_error("Reflection color must be in [0, 1]");
+        } else {
+            json_fields::expect_fields(entry, {"type", "ior", "cauchy_b", "opacity", "opacity_map"});
+            material.kind = Kind::glass;
+        }
         material.ior = json_fields::number(entry.at("ior"), "ior");
         if (!std::isfinite(material.ior) || material.ior <= 0) throw std::runtime_error("ior must be finite and positive");
         material.cauchy_b = json_fields::optional_number(entry, "cauchy_b", 0);

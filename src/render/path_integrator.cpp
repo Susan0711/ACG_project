@@ -32,7 +32,7 @@ bool advance_path(const RenderScene& scene, PathState& path, Sampler& rng, int d
         return false;
     } else {
         const auto& material = scene.material(hit);
-        const double alpha = material.interaction_alpha(hit.uv);
+        const double alpha = material.interaction_alpha(hit, ray);
         if (alpha < 1 && (alpha == 0 || rng.next() >= alpha)) {
             if (++alpha_crossings > 4096) throw std::runtime_error("Alpha crossing limit exceeded");
             const Vec3 next_origin = ray.at(std::nextafter(hit.t, infinity)) + ray.direction * 1e-7;

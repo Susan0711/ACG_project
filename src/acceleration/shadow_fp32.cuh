@@ -1,5 +1,6 @@
 #pragma once
 #include "acceleration/intersection_fp32.cuh"
+#include "materials/fresnel.h"
 
 namespace fp32 {
 enum class AlphaFilter { constant, procedural, nearest, bilinear };
@@ -9,7 +10,7 @@ struct AlphaTexture {
     int width, height;
     size_t offset;
 };
-struct AlphaMaterial { float opacity; int texture; };
+struct AlphaMaterial { float opacity; int texture; float thin_ior; }; // Zero for ordinary coverage.
 struct ShadowSurface { int material, uv_index; }; // Negative UV index encodes a sphere.
 struct TriangleUV { float2 a, b, c; };
 // Texel-space affine coefficients, split on upload so nearest filtering can
@@ -91,11 +92,8 @@ __device__ inline float sample_alpha(const AlphaTexture& t, const float* texels,
          + (pixels[row1+x0]*(1-fx) + pixels[row1+x1]*fx)*fy;
 }
 
-__device__ inline float surface_alpha(const ShadowData& data, const Sphere* spheres,
-                                      const Ray& ray, const Hit& hit) {
-    const auto surface = data.surfaces[hit.object];
-    if (surface.material < 0) return 1;
-    const auto m = data.materials[surface.material];
+__device__ inline float surface_coverage(const ShadowData& data, const Sphere* spheres,
+                                         ShadowSurface surface, AlphaMaterial m, const Ray& ray, const Hit& hit) {
     if (m.texture < 0) return m.opacity;
     const auto& t = data.textures[m.texture];
     if (t.filter == AlphaFilter::constant) return m.opacity*t.red;
@@ -106,5 +104,24 @@ __device__ inline float surface_alpha(const ShadowData& data, const Sphere* sphe
         return m.opacity*data.texels[t.offset+size_t(y)*t.width+x];
     }
     return m.opacity*sample_alpha(t, data.texels, shadow_uv(data,surface.uv_index,spheres,ray,hit));
+}
+
+__device__ inline float surface_alpha(const GeometryView& geo, const Ray& ray, const Hit& hit) {
+    const auto surface = geo.shadow.surfaces[hit.object];
+    if (surface.material < 0) return 1;
+    const auto m = geo.shadow.materials[surface.material];
+    const float coverage = surface_coverage(geo.shadow,geo.spheres,surface,m,ray,hit);
+    if (m.thin_ior == 0) return coverage;
+    const int shape = geo.shape_index[hit.object];
+    V normal;
+    if (shape >= 0) {
+        const auto& t = geo.triangles[shape];
+        normal = (t.b-t.a).cross(t.c-t.a).normalized();
+    } else {
+        const auto& s = geo.spheres[~shape];
+        const V center = translate(s.center,s.velocity,ray.time);
+        normal = translate(ray.origin-center,ray.direction,hit.t).normalized();
+    }
+    return coverage * thin_glass_reflectance(fabsf(normal.dot(ray.direction.normalized())),m.thin_ior);
 }
 }

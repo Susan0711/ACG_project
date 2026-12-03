@@ -19,6 +19,10 @@ void check(bool ok, const char* message) {
 
 void check_parameters() {
     using Json = nlohmann::json;
+    const Material pane = read_material(Json{{"type","thin_glass"},{"ior",1.5}}, ".");
+    check(pane.kind == Kind::thin_glass && pane.ior == 1.5 &&
+          pane.color.x == 1 && pane.color.y == 1 && pane.color.z == 1,
+          "Thin-glass JSON should load a clear pane");
     Json entry{{"type", "glass"}, {"ior", 1.52}};
     for (double b : {0.0, 0.04}) {
         if (b > 0) entry["cauchy_b"] = b;

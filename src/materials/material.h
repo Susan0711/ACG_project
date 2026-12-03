@@ -4,7 +4,7 @@
 #include "core/sampling.h"
 #include <memory>
 
-enum class Kind { diffuse, mirror, glass, emissive, principled, coated };
+enum class Kind { diffuse, mirror, glass, emissive, principled, coated, thin_glass };
 enum class Wavelength { red = 650, green = 550, blue = 450 };  // Representative wavelengths in nm.
 struct Material {
     Kind kind = Kind::diffuse;
@@ -32,7 +32,7 @@ struct Material {
     // Glass has no absorption in this model; a unit relative IOR at every
     // wavelength makes even the covered part of the surface optically absent.
     bool is_null_interface() const { return kind == Kind::glass && ior == 1 && cauchy_b == 0; }
-    double interaction_alpha(UV uv) const { return is_null_interface() ? 0 : alpha(uv); }
+    double interaction_alpha(const HitRecord&, const Ray&) const;
     Vec3 albedo(UV uv, double lod=0) const { return texture ? texture->value(uv, lod) : color; }
 };
 struct BSDFSample {

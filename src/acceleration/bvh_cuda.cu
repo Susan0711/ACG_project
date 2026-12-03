@@ -159,7 +159,7 @@ __device__ void collect_layers(DeviceBVH tree, fp32::ShadowData data, const fp32
         }
     }
 }
-__global__ void shadow_segments(DeviceBVH tree, fp32::ShadowData data, const fp32::Ray* queries,
+__global__ void shadow_segments(DeviceBVH tree, fp32::GeometryView geo, const fp32::Ray* queries,
                                 float* results, int count) {
     const int i = blockIdx.x*blockDim.x + threadIdx.x;
     if (i >= count) return;
@@ -172,9 +172,9 @@ __global__ void shadow_segments(DeviceBVH tree, fp32::ShadowData data, const fp3
         while (ray.minimum <= ray.maximum) {
             ShadowLayers layers;
             layers.maximum = ray.maximum;
-            collect_layers(tree,data,ray,axes,projection,layers);
+            collect_layers(tree,geo.shadow,ray,axes,projection,layers);
             for (int j=0; j<layers.size; ++j) {
-                const float alpha = fp32::surface_alpha(data,tree.spheres,ray,layers.hits[j]);
+                const float alpha = fp32::surface_alpha(geo,ray,layers.hits[j]);
                 if (!(alpha >= 0 && alpha <= 1)) { transmission = -2; break; }
                 transmission *= 1-alpha;
                 if (transmission == 0) break;
@@ -232,7 +232,7 @@ CudaBVH::CudaBVH(const BVH& bvh, const Scene& scene, const std::vector<Material>
     std::unordered_map<const Texture*,int> texture_indices;
     for (const auto& material : materials) {
         if (material.is_null_interface()) {
-            alpha_materials.push_back({0, -1});
+            alpha_materials.push_back({0, -1, 0});
             continue;
         }
         if (material.is_emitter() && (material.opacity != 1 || material.opacity_map))
@@ -255,7 +255,8 @@ CudaBVH::CudaBVH(const BVH& bvh, const Scene& scene, const std::vector<Material>
                 }
             }
         }
-        alpha_materials.push_back({float(material.opacity),texture});
+        alpha_materials.push_back({float(material.opacity),texture,
+                                   material.kind == Kind::thin_glass ? float(material.ior) : 0.f});
     }
     // Refit the same DFS topology to enclose the rounded leaves.
     for (std::size_t end = nodes.size(); end > 0; --end) {
@@ -298,7 +299,8 @@ CudaBVH::CudaBVH(const BVH& bvh, const Scene& scene, const std::vector<Material>
             const auto& m = materials.at(material);
             auto& surface = surfaces[src.object];
             surface = {material,n.shape};
-            if (!m.is_null_interface() && !m.opacity_map && m.opacity == 1) surface.material = -1;
+            if (!m.is_null_interface() && m.kind != Kind::thin_glass && !m.opacity_map && m.opacity == 1)
+                surface.material = -1;
             if (n.shape >= 0 && alpha_materials[material].texture >= 0 && m.opacity_map->type != Texture::Type::constant) {
                 const auto& t = std::get<Triangle>(shape);
                 const auto& texture = *m.opacity_map;
@@ -358,7 +360,7 @@ void CudaBVH::intersect_device(const fp32::Ray* rays, fp32::Hit* hits, int count
 void CudaBVH::shadow_device(const fp32::Ray* rays, float* result, int count) const {
     const auto& g = *storage_;
     const DeviceBVH tree{g.nodes.ptr,g.node_count,g.triangles.ptr,g.spheres.ptr};
-    shadow_segments<<<(count+255)/256,256>>>(tree,device_geometry().shadow,rays,result,count);
+    shadow_segments<<<(count+255)/256,256>>>(tree,device_geometry(),rays,result,count);
     check(cudaGetLastError(),"launch shadow visibility");
 }
 CudaBVH::Statistics CudaBVH::stats() const { return storage_->timing; }
@@ -392,11 +394,10 @@ void CudaBVH::intersect_batch(const RayQuery* queries, GeometryHit* hits, int ma
         check(cudaGetLastError(), "launch intersect_rays");
     }
     if (shadow_count) {
-        const fp32::ShadowData data{g.surfaces.ptr,g.uvs.ptr,g.nearest_uvs.ptr,g.materials.ptr,g.textures.ptr,g.texels.ptr};
         const auto* rays = g.queries.ptr+main_count;
         auto* result = g.transmission.ptr;
         const int blocks = (shadow_count+255)/256;
-        shadow_segments<<<blocks,256>>>(tree,data,rays,result,shadow_count);
+        shadow_segments<<<blocks,256>>>(tree,device_geometry(),rays,result,shadow_count);
         check(cudaGetLastError(), "launch shadow_segments");
     }
     check(cudaEventRecord(g.end.handle), "record end");

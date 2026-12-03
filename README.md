@@ -93,12 +93,14 @@ cmake --build build-local --target path_tracer --parallel
 │   └── shutter_close               快门关闭时刻 ≥ 开启时刻，两者省略时固定在 0 秒
 ├── materials                       材质名称 → 材质定义
 │   └── <材质名>                     自定，例如 stone，可被多个物体引用
-│       ├── type                    五选一
+│       ├── type                    材质类型
 │       │   ├── "diffuse"           color 或 texture 二选一
 │       │   │   ├── color           常量反照率 [r, g, b]，各通道在 [0, 1] 内
 │       │   │   ├── texture         颜色贴图路径（P3 PPM），按 UV 读取反照率
 │       │   │   └── toon_bands      可选整数。0（默认）为连续明暗，2 或更大为明暗档数，包含最暗档和最亮档
 │       │   ├── "mirror"            color 为镜面反射率 [r, g, b]，各通道在 [0, 1] 内
+│       │   ├── "thin_glass"        一层几何面代表整片平行薄窗。ior 为玻璃相对周围介质的折射率，必填。
+│       │   │                       默认无色，color 可调反射颜色。相机和阴影使用双界面 Fresnel，透射沿原方向。
 │       │   ├── "glass"             理想玻璃
 │       │   │   ├── ior             550 nm 绿光的折射率，必须大于 0
 │       │   │   └── cauchy_b        可选，柯西色散系数（μm²）。默认 0 为普通玻璃，正值使蓝光折射率高于红光，三个通道的折射率都须为正
@@ -111,8 +113,8 @@ cmake --build build-local --target path_tracer --parallel
 │       │   │   └── roughness_map_enabled  布尔值，提供路径时默认 true，false 使用常量 roughness
 │       │   └── "emissive"          color 为发射辐亮度 [r, g, b]，各通道 ≥ 0，可大于 1
 │       ├── texture_filter          diffuse、principled 的底色贴图可选。nearest（默认）取最近纹素，bilinear 固定原图做双线性过滤，mipmap 按像素覆盖范围选层并做三线性过滤
-│       ├── opacity                 前四类可选，表面覆盖率在 [0, 1] 内，默认 1
-│       └── opacity_map             前四类可选，覆盖率贴图路径（P3 PPM）
+│       ├── opacity                 非发光材质可选，表面覆盖率在 [0, 1] 内，默认 1
+│       └── opacity_map             非发光材质可选，覆盖率贴图路径（P3 PPM）
 ├── objects[]                       每项放置一份 OBJ，同一网格可多次摆放
 │   ├── mesh                        三角面 OBJ 路径
 │   ├── position                    0 秒时相对模型原点施加的平移 [x, y, z]

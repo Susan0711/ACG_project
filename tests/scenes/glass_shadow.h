@@ -45,4 +45,44 @@ void check_glass_shadow(RenderFrame render_frame, double tolerance) {
     check_frame("Opaque blocker inside index-matched sphere", 0);
     world.materials.back().opacity = 0.5;
     check_frame("Half-coverage blocker inside index-matched sphere", baseline * 0.5);
+
+    world.scene.objects.resize(1);
+    auto& pane = world.materials.back();
+    pane.kind = Kind::thin_glass;
+    pane.ior = 1.5;
+    pane.opacity = 1;
+    pane.color = {1,1,1};
+    auto window = [](Vec3 center, double normal_angle) {
+        const Vec3 side{0.2*std::cos(normal_angle),0,-0.2*std::sin(normal_angle)};
+        const Vec3 up{0,0.2,0};
+        return Triangle{center-side-up, center+side-up, center+up, 2};
+    };
+    constexpr double normal_t = 12.0/13.0;
+    constexpr double oblique_t = 0.83623246; // 60 degrees, relative IOR 1.5.
+    world.scene.objects.push_back(window({0.5,0,0.5},pi/4));
+    check_frame("Normal-incidence thin window", baseline * normal_t);
+    world.scene.objects.back() = window({0.5,0,0.5},pi/4+pi/3);
+    check_frame("Oblique thin window", baseline * oblique_t);
+    world.scene.objects.back() = window({0.5,0,0.5},pi/4+pi/3+pi);
+    check_frame("Reversed thin window", baseline * oblique_t);
+    pane.opacity = 0.5;
+    check_frame("Half-covered thin window", baseline * (1+oblique_t)/2);
+    pane.opacity = 1;
+    world.scene.objects.push_back(window({0.7,0,0.7},pi/4));
+    check_frame("Two separate windows", baseline * normal_t * oblique_t);
+
+    // Red is visible only straight ahead, green only on escape. Both branches
+    // must share the same Fresnel probabilities used by a shadow segment.
+    world.scene.objects = {window({0,0,1},pi/3), window({0,0,0},0)};
+    std::get<Triangle>(world.scene.objects.back()).material_id = 0;
+    world.materials[0].kind = Kind::emissive;
+    world.materials[0].color = {1,0,0};
+    world.lights.points.clear();
+    world.lights.background = {0,1,0};
+    Film camera(1,1);
+    render_frame(RenderScene(world), camera, RenderSettings{32768,1,1,42,SamplingMode::mis});
+    const Vec3 rgb = camera.pixels.front();
+    if (!(std::abs(rgb.x-oblique_t) < 0.012 && std::abs(rgb.y-(1-oblique_t)) < 0.012
+          && std::abs(rgb.x+rgb.y-1) <= tolerance && rgb.z == 0))
+        throw std::runtime_error("Thin window camera reflection/transmission split");
 }

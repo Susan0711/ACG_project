@@ -101,7 +101,7 @@ double RenderScene::surface_transmittance(const Ray& ray, double distance) const
     for (int crossing = 0; crossing < 4096; ++crossing) {
         HitRecord hit;
         if (!intersect_geometry(ray, minimum, distance, hit)) return transmission;
-        transmission *= 1 - material(hit).interaction_alpha(hit.uv);
+        transmission *= 1 - material(hit).interaction_alpha(hit, ray);
         if (transmission == 0) return 0;
         minimum = std::nextafter(hit.t, std::numeric_limits<double>::infinity());
     }
