@@ -1,5 +1,6 @@
 #include "materials/material.h"
 #include "materials/fresnel.h"
+#include "materials/ggx_energy.h"
 #include <algorithm>
 #include <stdexcept>
 
@@ -37,8 +38,8 @@ double ggx_alpha(const Material& material, UV uv) {
     return std::max(0.001, roughness * roughness);
 }
 
-double specular_probability(const Material& material) {
-    return 0.5 + 0.5 * material.metallic;
+double specular_probability(const Material& material, double view_cosine, UV uv) {
+    return ggx::specular_probability(material.metallic,material.roughness_at(uv),view_cosine);
 }
 
 Vec3 sample_ggx(Vec3 incident, Vec3 normal, double alpha, Sampler& rng) {
@@ -72,10 +73,17 @@ BSDFEvaluation evaluate_principled(const Material& material, Vec3 view, const Hi
     const double grazing = std::pow(1 - vh, 5);
     const Vec3 fresnel_rgb = f0 + (Vec3{1, 1, 1} - f0) * grazing;
     const Vec3 diffuse = base * (dielectric * 0.96 * (1 - grazing) / pi);
-    const double p_spec = specular_probability(material);
+    Vec3 multiple{};
+    if (material.metallic > 0) {
+        const auto ev = ggx::energy(material.roughness_at(hit.uv),nv);
+        const auto el = ggx::energy(material.roughness_at(hit.uv),nl);
+        multiple = Vec3{ggx::multiscatter(base.x,ev,el),ggx::multiscatter(base.y,ev,el),
+                        ggx::multiscatter(base.z,ev,el)} * material.metallic;
+    }
+    const double p_spec = specular_probability(material,nv,hit.uv);
     // Sampling GGX half vectors with density D(h) (n.h) induces this reflection PDF.
     const double specular_pdf = distribution * nh / (4 * vh);
-    return {diffuse + fresnel_rgb * (distribution * visibility),
+    return {diffuse + fresnel_rgb * (distribution * visibility) + multiple,
             (1 - p_spec) * cosine_pdf(normal, light) + p_spec * specular_pdf};
 }
 
@@ -171,7 +179,7 @@ BSDFSample sample_bsdf(const Material& m,const Ray& ray,const HitRecord& h,Sampl
     }
     if (m.kind == Kind::principled) {
         Vec3 wi;
-        if (rng.next() < specular_probability(m)) {
+        if (rng.next() < specular_probability(m,-n.dot(d),h.uv)) {
             wi = sample_ggx(d, n, ggx_alpha(m, h.uv), rng);
         } else {
             wi = sample_cosine(n, rng);

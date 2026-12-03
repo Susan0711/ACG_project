@@ -1,5 +1,6 @@
 #pragma once
 #include "render/device_scene.cuh"
+#include "materials/ggx_energy.h"
 
 namespace wf {
 __device__ inline float fresnel(float c,float ei,float et);
@@ -36,8 +37,8 @@ __device__ inline float ggx_alpha(const BSDFMaterial& material, float2 uv) {
     return fmaxf(0.001f, roughness * roughness);
 }
 
-__device__ inline float specular_probability(const BSDFMaterial& material) {
-    return 0.5f + 0.5f * material.metallic;
+__device__ inline float specular_probability(const BSDFMaterial& material, float view_cosine, float2 uv) {
+    return ggx::specular_probability(material.metallic,material.roughness_at(uv),view_cosine);
 }
 
 __device__ inline V sample_ggx(V incident, V normal, float alpha, Random& rng) {
@@ -71,10 +72,17 @@ __device__ inline Evaluation evaluate_principled(const BSDFMaterial& material, V
     const float grazing = powf(1 - vh, 5);
     const V fresnel_rgb = f0 + (V{1, 1, 1} - f0) * grazing;
     const V diffuse = base * (dielectric * 0.96f * (1 - grazing) / pi);
-    const float p_spec = specular_probability(material);
+    V multiple{};
+    if (material.metallic > 0) {
+        const auto ev = ggx::energy(material.roughness_at(hit.uv),nv);
+        const auto el = ggx::energy(material.roughness_at(hit.uv),nl);
+        multiple = V{ggx::multiscatter(base.x,ev,el),ggx::multiscatter(base.y,ev,el),
+                     ggx::multiscatter(base.z,ev,el)} * material.metallic;
+    }
+    const float p_spec = specular_probability(material,nv,hit.uv);
     // Sampling GGX half vectors with density D(h) (n.h) induces this reflection PDF.
     const float specular_pdf = distribution * nh / (4 * vh);
-    return {diffuse + fresnel_rgb * (distribution * visibility),
+    return {diffuse + fresnel_rgb * (distribution * visibility) + multiple,
             (1 - p_spec) * cosine_pdf(normal, light) + p_spec * specular_pdf};
 }
 
@@ -143,7 +151,7 @@ __device__ inline float BSDFMaterial::ior_at(Wavelength band) const {
 __device__ inline Scatter sample_principled(const BSDFMaterial& m,V d,const Surface& h,Random& rng) {
     const V n=h.normal;
     V wi;
-    if (rng.next() < specular_probability(m)) {
+    if (rng.next() < specular_probability(m,-n.dot(d),h.uv)) {
         wi = sample_ggx(d, n, ggx_alpha(m, h.uv), rng);
     } else {
         wi = sample_cosine(n, rng);

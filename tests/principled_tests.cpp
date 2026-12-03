@@ -1,6 +1,7 @@
 #include "materials/material_reader.h"
 #include "render/render.h"
 #include "scene_init.h"
+#include "scenes/ggx_furnace.h"
 #include <algorithm>
 #include <cmath>
 #include <fstream>
@@ -123,16 +124,17 @@ void check_endpoints(Material material, const Ray& ray, const HitRecord& hit) {
     // At normal incidence and roughness 1, D=1/pi, G=1 and Fresnel equals F0.
     material.roughness = 1;
     const Vec3 dielectric = (material.color * 0.96 + Vec3{0.01, 0.01, 0.01}) * (1 / pi);
-    const Vec3 conductor = material.color * (1 / (4 * pi));
-    for (double metallic : {0.0, 0.5, 1.0}) {
-        material.metallic = metallic;
-        const auto bsdf = evaluate_bsdf(material, ray, hit, hit.normal);
-        check(close(bsdf.value, dielectric * (1 - metallic) + conductor * metallic),
-              "Normal-incidence dielectric/metal blend");
-    }
+    material.metallic = 0;
+    check(close(evaluate_bsdf(material,ray,hit,hit.normal).value,dielectric),
+          "Normal-incidence dielectric response");
+    material.metallic = 1;
+    const auto conductor = evaluate_bsdf(material,ray,hit,hit.normal).value;
+    check(conductor.x > material.color.x/(4*pi) && conductor.x > conductor.y && conductor.y > conductor.z,
+          "Rough conductor gains reflected energy and retains channel ordering");
     material.roughness = 0;
     const auto sharp = evaluate_bsdf(material, ray, hit, hit.normal);
-    check(close(sharp.pdf, 1 / (4 * pi * 1e-6)) && close(sharp.value, material.color * sharp.pdf),
+    const Vec3 peak_error = sharp.value*(1/sharp.pdf)-material.color;
+    check(std::abs(sharp.pdf * (4*pi*1e-6)-1)<1e-4 && peak_error.dot(peak_error)<1e-8,
           "Sharp GGX peak stays finite at the roughness floor");
     std::cout << "Roughness 0, normal-incidence metal: PDF=" << sharp.pdf << " weight_r="
               << sharp.value.x / sharp.pdf << '\n';
@@ -181,8 +183,9 @@ void check_sampling_distribution(Material material, const Ray& ray, const HitRec
     // For a normal view, p_GGX(wi) = D(h)/4. At 60 degrees, (n.h)^2 = 3/4.
     const auto boundary = evaluate_bsdf(material, ray, hit, {std::sqrt(0.75), 0, 0.5});
     const double boundary_ggx_pdf = alpha * alpha / (4 * pi * std::pow(0.25 + 0.75 * alpha * alpha, 2));
-    check(close(boundary.pdf, 0.25 * (0.5 / pi) + 0.75 * boundary_ggx_pdf), "Mixed PDF at 60 degrees");
-    const double expected = 0.25 * 0.75 + 0.75 * ggx_cone;
+    const double p_spec = (boundary.pdf-0.5/pi)/(boundary_ggx_pdf-0.5/pi);
+    check(p_spec>0 && p_spec<0.75,"Energy compensation allocates samples to the broad lobe");
+    const double expected = (1-p_spec)*0.75 + p_spec*ggx_cone;
     Sampler rng{17};
     int inside = 0;
     constexpr int count = 32768;
@@ -193,6 +196,89 @@ void check_sampling_distribution(Material material, const Ray& ray, const HitRec
     const double observed = double(inside) / count;
     check(std::abs(observed - expected) < 0.012, "Direction frequencies disagree with mixture PDF");
     std::cout << "Cone probability: observed=" << observed << " expected=" << expected << '\n';
+}
+
+Vec3 integrate_hemisphere(const Material& material, double cosine) {
+    // Midpoint quadrature in NDF half-vector coordinates, independent of the
+    // renderer's mixture sampler. The coordinate transform resolves sharp peaks.
+    const Vec3 view{std::sqrt(1-cosine*cosine),0,cosine};
+    const Ray ray{{},view*-1};
+    HitRecord hit;
+    hit.set(ray,0,{0,0,1},0);
+    const double alpha = std::max(0.001,material.roughness*material.roughness);
+    constexpr int rows = 1024, columns = 256;
+    Vec3 sum{};
+    for (int y=0; y<rows; ++y) for (int x=0; x<columns; ++x) {
+        const double u = (y+0.5)/rows, phi = 2*pi*(x+0.5)/columns;
+        const double nh = std::sqrt((1-u)/(1+(alpha*alpha-1)*u));
+        const double sine = std::sqrt(1-nh*nh);
+        const Vec3 half{sine*std::cos(phi),sine*std::sin(phi),nh};
+        const double vh = view.dot(half);
+        const Vec3 light = half*(2*vh)-view;
+        if (vh <= 0 || light.z <= 0) continue;
+        const double d = 1+(alpha*alpha-1)*nh*nh;
+        const double density = alpha*alpha*nh/(4*pi*d*d*vh);
+        sum = sum + evaluate_bsdf(material,ray,hit,light).value*(light.z/density);
+    }
+    return sum*(1.0/(rows*columns));
+}
+
+void check_multiscatter_energy() {
+    Material metal;
+    metal.kind = Kind::principled;
+    metal.metallic = 1;
+    metal.color = {1,1,1};
+    for (double roughness : {0.05,0.25,0.5,0.75,1.0}) {
+        metal.roughness = roughness;
+        for (double cosine : {1.0,0.6,0.25}) {
+            const Vec3 integral = integrate_hemisphere(metal,cosine);
+            check(std::abs(integral.x-1)<0.02,"Independent quadrature of lossless metal");
+            std::cout << "quadrature roughness=" << roughness << " cosine=" << cosine
+                      << " energy=" << integral.x << '\n';
+        }
+    }
+    metal.color = {0.8,0.32,0.12};
+    metal.roughness = 0.75;
+    const Vec3 colored = integrate_hemisphere(metal,0.6);
+    std::cout << "Colored metal quadrature RGB=" << colored.x << ',' << colored.y << ',' << colored.z << '\n';
+    check(colored.x<1 && colored.x>colored.y && colored.y>colored.z && colored.z>0,
+          "Colored metal preserves absorption and channel ordering");
+    World world;
+    auto environment = std::make_shared<Environment>();
+    environment->width=4; environment->height=2;
+    environment->pixels.assign(8,{1,1,1}); environment->prepare();
+    world.lights.hdr=environment; world.materials={metal};
+    world.scene.objects.emplace_back(Triangle{{-10,-10,0},{10,-10,0},{0,10,0},0});
+    const Ray ray{{0,0,1},{-0.8,0,-0.6}};
+    HitRecord hit;
+    hit.set(ray,0,{0,0,1},0);
+    const Vec3 light = Vec3{0.3,0.2,1}.normalized();
+    const Vec3 value = evaluate_bsdf(metal,ray,hit,light).value;
+    const Vec3 reciprocal = evaluate_bsdf(metal,{{},light*-1},hit,ray.direction*-1).value;
+    check(close(value,reciprocal),"Compensated metal is reciprocal");
+    for (auto mode : {SamplingMode::bsdf,SamplingMode::nee,SamplingMode::mis}) {
+        Sampler rng{41};
+        Vec3 mean{};
+        const RenderScene scene(world);
+        constexpr int count=131072;
+        for (int i=0; i<count; ++i) mean=mean+integrate(scene,ray,rng,1,mode)*(1.0/count);
+        const Vec3 error = mean-colored;
+        check(error.dot(error)<0.02*0.02,"Metal BSDF/NEE/MIS and quadrature agree");
+        std::cout << "Metal mode=" << static_cast<int>(mode) << " RGB=" << mean.x << ','
+                  << mean.y << ',' << mean.z << '\n';
+    }
+    Material coat = metal;
+    coat.kind=Kind::coated;
+    coat.coat_roughness=0.4;
+    coat.coat_thickness=1;
+    const Vec3 clear = integrate_hemisphere(coat,0.6);
+    coat.coat_absorption={0,0.5,1};
+    const Vec3 absorbing = integrate_hemisphere(coat,0.6);
+    std::cout << "Coated metal clear RGB=" << clear.x << ',' << clear.y << ',' << clear.z
+              << " absorbing RGB=" << absorbing.x << ',' << absorbing.y << ',' << absorbing.z << '\n';
+    check(clear.x<=1.01 && clear.y<=1.01 && clear.z<=1.01 &&
+          absorbing.x==clear.x && absorbing.y<clear.y && absorbing.z<clear.z,
+          "Coated metallic substrate retains energy bounds and absorption");
 }
 }
 
@@ -208,6 +294,8 @@ int main() {
         check_endpoints(material, ray, hit);
         check_samples(material, hit);
         check_sampling_distribution(material, ray, hit);
+        check_ggx_furnace(render);
+        check_multiscatter_energy();
         std::cout << "PASS JSON, metallic endpoints, roughness floor, sampling weights and PDFs\n";
     } catch (const std::exception& e) { std::cerr << e.what() << '\n'; return 1; }
 }

@@ -106,6 +106,7 @@ cmake --build build-local --target path_tracer --parallel
 │       │   │   └── cauchy_b        可选，柯西色散系数（μm²）。默认 0 为普通玻璃，正值使蓝光折射率高于红光，三个通道的折射率都须为正
 │       │   ├── "principled"        color 或 texture 二选一，作为底色
 │       │   │   ├── metallic        可选，金属度 [0, 1]，默认 0
+│       │   │   │                   金属部分采用 GGX 单次反射与 Kulla–Conty 多次散射能量补偿，coated 的金属基底也使用此模型。
 │       │   │   ├── roughness       可选，常量粗糙度 [0, 1]，默认 0.5
 │       │   │   ├── normal_map      可选，切线空间法线贴图（线性 P3 PPM，绿色正方向沿 +V）
 │       │   │   ├── normal_map_enabled     布尔值，提供路径时默认 true，false 使用模型着色法线

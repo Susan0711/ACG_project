@@ -2,6 +2,7 @@
 #include "scene_init.h"
 #include "scenes/glass_shadow.h"
 #include "scenes/diffuse_sidedness.h"
+#include "scenes/ggx_furnace.h"
 #include <algorithm>
 #include <cmath>
 #include <iostream>
@@ -142,6 +143,7 @@ int main() {
         };
         check_glass_shadow(render_gpu, 1e-5);
         check_diffuse_sidedness(render_gpu, 1e-5);
+        check_ggx_furnace(render_gpu);
         check_shadow_texel_boundary();
         check_ordered_shadow_layers();
         for (auto filter : {Texture::Filter::nearest, Texture::Filter::bilinear, Texture::Filter::mipmap})
