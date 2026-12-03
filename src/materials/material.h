@@ -29,6 +29,10 @@ struct Material {
     bool has_continuous_bsdf() const { return kind == Kind::diffuse || kind == Kind::principled || kind == Kind::coated; }
     bool is_emitter() const { return kind == Kind::emissive; }
     double alpha(UV uv) const;
+    // Glass has no absorption in this model; a unit relative IOR at every
+    // wavelength makes even the covered part of the surface optically absent.
+    bool is_null_interface() const { return kind == Kind::glass && ior == 1 && cauchy_b == 0; }
+    double interaction_alpha(UV uv) const { return is_null_interface() ? 0 : alpha(uv); }
     Vec3 albedo(UV uv, double lod=0) const { return texture ? texture->value(uv, lod) : color; }
 };
 struct BSDFSample {

@@ -231,6 +231,10 @@ CudaBVH::CudaBVH(const BVH& bvh, const Scene& scene, const std::vector<Material>
     std::vector<float> texels;
     std::unordered_map<const Texture*,int> texture_indices;
     for (const auto& material : materials) {
+        if (material.is_null_interface()) {
+            alpha_materials.push_back({0, -1});
+            continue;
+        }
         if (material.is_emitter() && (material.opacity != 1 || material.opacity_map))
             throw std::invalid_argument("Emissive alpha is unsupported");
         int texture = -1;
@@ -294,8 +298,8 @@ CudaBVH::CudaBVH(const BVH& bvh, const Scene& scene, const std::vector<Material>
             const auto& m = materials.at(material);
             auto& surface = surfaces[src.object];
             surface = {material,n.shape};
-            if (!m.opacity_map && m.opacity == 1) surface.material = -1;
-            if (n.shape >= 0 && m.opacity_map && m.opacity_map->type != Texture::Type::constant) {
+            if (!m.is_null_interface() && !m.opacity_map && m.opacity == 1) surface.material = -1;
+            if (n.shape >= 0 && alpha_materials[material].texture >= 0 && m.opacity_map->type != Texture::Type::constant) {
                 const auto& t = std::get<Triangle>(shape);
                 const auto& texture = *m.opacity_map;
                 if (texture.type == Texture::Type::image && texture.filter() == Texture::Filter::nearest) {

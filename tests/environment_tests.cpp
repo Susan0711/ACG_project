@@ -1,12 +1,14 @@
 #include "render/direct_lighting.h"
 #include "render_scene.h"
 #include "scenes/factories.h"
+#include "scenes/glass_shadow.h"
 #include <algorithm>
 #include <iostream>
 #include <stdexcept>
 void check(bool condition,const char* label) { if(!condition) throw std::runtime_error(label); }
 int main() {
     try {
+        check_glass_shadow(render, 1e-6);
         Environment env;env.width=8;env.height=4;env.pixels.assign(32,{2,2,2});env.prepare();
         Sampler rng{81};double average_y=0,sum=0;
         for(double p:env.probabilities) sum+=p;

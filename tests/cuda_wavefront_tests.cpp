@@ -1,5 +1,6 @@
 #include "render/wavefront_cuda.h"
 #include "scene_init.h"
+#include "scenes/glass_shadow.h"
 #include <algorithm>
 #include <cmath>
 #include <iostream>
@@ -133,6 +134,11 @@ void compare_frame(const char* file, int spp, SamplingMode mode=SamplingMode::mi
 }
 int main() {
     try {
+        check_glass_shadow([](const RenderScene& scene, Film& film, const RenderSettings& settings) {
+            CudaBVH gpu(scene.bvh(), scene.geometry(), scene.materials());
+            CudaWavefront wavefront(scene, gpu);
+            wavefront.render(film, settings, 0);
+        }, 1e-5);
         check_shadow_texel_boundary();
         check_ordered_shadow_layers();
         for (auto filter : {Texture::Filter::nearest, Texture::Filter::bilinear, Texture::Filter::mipmap})
