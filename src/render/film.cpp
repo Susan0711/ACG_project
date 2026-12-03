@@ -11,10 +11,14 @@ void Film::write(const std::string& path,double exposure) const {
     std::ofstream out(path);
     if(!out)throw std::runtime_error("Cannot open output: "+path);
     out<<"P3\n"<<width<<' '<<height<<"\n255\n";
-    auto convert=[&](double x){x=std::max(0.0,x*exposure);
-        x=x/(1+x);
-        x=x<=0.0031308?12.92*x:1.055*std::pow(x,1/2.4)-0.055;
-        return static_cast<int>(std::lround(255*x));
+    auto convert = [exposure](double linear) {
+        const double v = std::max(0.0, linear * exposure);
+        // From 100 onward the monotone filmic curve already rounds to 255.
+        // Return that byte before the quadratic terms can overflow.
+        if (v >= 100.0) return 255;
+        const double x = std::max(0.0, v - 0.004);
+        const double y = x * (6.2 * x + 0.5) / (x * (6.2 * x + 1.7) + 0.06);
+        return static_cast<int>(std::lround(255 * y));
     };
     for(auto c:pixels) {if(!finite(c))throw std::runtime_error("Nonfinite film pixel");
         out<<convert(c.x)<<' '<<convert(c.y)<<' '<<convert(c.z)<<'\n';
