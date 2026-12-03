@@ -126,6 +126,8 @@ BSDFEvaluation evaluate_bsdf(const Material& material, const Ray& incident, cons
     if (material.kind == Kind::principled)
         return evaluate_principled(material, incident.direction.normalized() * -1, hit, direction);
     if (!material.has_continuous_bsdf()) return {};
+    const auto geometric = hit.front_face ? hit.outward_normal : hit.outward_normal * -1;
+    if (geometric.dot(direction) <= 0) return {};
     const double cosine = std::max(0.0, hit.normal.dot(direction));
     if (cosine == 0) return {};
     return {diffuse_weight(material, hit, cosine) * (1.0 / pi), cosine / pi};
@@ -162,6 +164,8 @@ BSDFSample sample_bsdf(const Material& m,const Ray& ray,const HitRecord& h,Sampl
     }
     if(m.kind==Kind::diffuse) {
         Vec3 wi = sample_cosine(n, rng);
+        const auto geometric = h.front_face ? h.outward_normal : h.outward_normal * -1;
+        if (geometric.dot(wi) <= 0) return {wi, {}, 0, false};
         const double cosine = std::max(0.0, n.dot(wi));
         return {wi, diffuse_weight(m, h, cosine), cosine / pi, false};
     }

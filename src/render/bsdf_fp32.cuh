@@ -124,6 +124,8 @@ __device__ inline Evaluation evaluate_bsdf(const BSDFMaterial& material, const f
     if (material.kind == Kind::principled)
         return evaluate_principled(material, incident.direction.normalized() * -1, hit, direction);
     if (!material.has_continuous_bsdf()) return {};
+    const auto geometric = hit.front_face ? hit.outward_normal : hit.outward_normal * -1;
+    if (geometric.dot(direction) <= 0) return {};
     const float cosine = fmaxf(0.0f, hit.normal.dot(direction));
     if (cosine == 0) return {};
     return {diffuse_weight(material, hit, cosine) * (1.0f / pi), cosine / pi};
@@ -166,6 +168,8 @@ __device__ inline Scatter sample_bsdf(const BSDFMaterial& m,const fp32::Ray& ray
     }
     if(m.kind==Kind::diffuse) {
         V wi = sample_cosine(n, rng);
+        const auto geometric = h.front_face ? h.outward_normal : h.outward_normal * -1;
+        if (geometric.dot(wi) <= 0) return {wi, {}, 0, false};
         const float cosine = fmaxf(0.0f, n.dot(wi));
         return {wi, diffuse_weight(m, h, cosine), cosine / pi, false};
     }

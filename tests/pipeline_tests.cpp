@@ -204,11 +204,12 @@ int main() {
         catch(const std::exception&) { rejected=true; }
         require(rejected && indices.objects.size()==2,"Reject polygon transactionally");
         Material textured{Kind::diffuse,{1,1,1},1.5,std::make_shared<Texture>(texture)};
-        hit.uv={0.25,0.25}; hit.normal={0,0,1};
+        const Ray texture_ray{{0.25,0.25,1},{0,0,-1}};
+        require(triangle.intersect(texture_ray,0,2,hit),"Hit textured triangle from the front");
         Sampler sampler{1};
-        auto sampled=sample_bsdf(textured,{{0,0,1},{0,0,-1}},hit,sampler);
+        auto sampled=sample_bsdf(textured,texture_ray,hit,sampler);
         require(sampled.weight.x==textured.albedo(hit.uv).x,"BSDF shares textured albedo");
-        const auto evaluation = evaluate_bsdf(textured, {{0,0,1},{0,0,-1}}, hit, sampled.direction);
+        const auto evaluation = evaluate_bsdf(textured, texture_ray, hit, sampled.direction);
         require(evaluation.pdf == sampled.pdf, "continuous eval and sample PDF agree");
         require(std::abs(evaluation.value.x * pi - sampled.weight.x) < 1e-12, "textured Lambertian eval");
         require(evaluate_bsdf(textured, {}, hit, {0,0,-1}).pdf == 0, "back hemisphere has no density");
