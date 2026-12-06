@@ -142,6 +142,10 @@ int main() {
             wavefront.render(film, settings, 0);
         };
         check_glass_shadow(render_gpu, 1e-5);
+        check_glass_shadow([](const RenderScene& scene, Film& film, const RenderSettings& settings) {
+            CudaBVH gpu(scene.bvh(), scene.geometry(), scene.materials());
+            render_wavefront(scene, film, settings, gpu, 0);
+        }, 1e-5);
         check_diffuse_sidedness(render_gpu, 1e-5);
         check_ggx_furnace(render_gpu);
         check_shadow_texel_boundary();

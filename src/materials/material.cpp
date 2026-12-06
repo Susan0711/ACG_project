@@ -143,8 +143,8 @@ BSDFEvaluation evaluate_bsdf(const Material& material, const Ray& incident, cons
 double fresnel(double c,double ei,double et) {
     return dielectric_fresnel(c, ei, et);
 }
-double Material::interaction_alpha(const HitRecord& hit, const Ray& ray) const {
-    if (is_null_interface()) return 0;
+double Material::interaction_alpha(const HitRecord& hit, const Ray& ray, Wavelength band) const {
+    if (is_null_interface(band)) return 0;
     const double coverage = alpha(hit.uv);
     if (kind != Kind::thin_glass) return coverage;
     const double cosine = std::abs(hit.outward_normal.dot(ray.direction.normalized()));

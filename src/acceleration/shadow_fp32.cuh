@@ -10,7 +10,12 @@ struct AlphaTexture {
     int width, height;
     size_t offset;
 };
-struct AlphaMaterial { float opacity; int texture; float thin_ior; }; // Zero for ordinary coverage.
+struct AlphaMaterial {
+    float opacity;
+    int texture;
+    float thin_ior; // Zero for ordinary coverage.
+    unsigned null_bands;
+};
 struct ShadowSurface { int material, uv_index; }; // Negative UV index encodes a sphere.
 struct TriangleUV { float2 a, b, c; };
 // Texel-space affine coefficients, split on upload so nearest filtering can
@@ -106,10 +111,11 @@ __device__ inline float surface_coverage(const ShadowData& data, const Sphere* s
     return m.opacity*sample_alpha(t, data.texels, shadow_uv(data,surface.uv_index,spheres,ray,hit));
 }
 
-__device__ inline float surface_alpha(const GeometryView& geo, const Ray& ray, const Hit& hit) {
+__device__ inline float surface_alpha(const GeometryView& geo, const Ray& ray, const Hit& hit, unsigned band_bit) {
     const auto surface = geo.shadow.surfaces[hit.object];
     if (surface.material < 0) return 1;
     const auto m = geo.shadow.materials[surface.material];
+    if ((m.null_bands & band_bit) != 0) return 0;
     const float coverage = surface_coverage(geo.shadow,geo.spheres,surface,m,ray,hit);
     if (m.thin_ior == 0) return coverage;
     const int shape = geo.shape_index[hit.object];

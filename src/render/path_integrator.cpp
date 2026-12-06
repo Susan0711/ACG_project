@@ -18,7 +18,7 @@ bool advance_path(const RenderScene& scene, PathState& path, Sampler& rng, int d
         throughput = throughput * scene.medium().albedo;
         const Vec3 position = *segment.collision;
         if (pending) direct_throughput = throughput;
-        const Vec3 direct = medium_direct_lighting(scene, position, ray.time, rng, mode, pending);
+        const Vec3 direct = medium_direct_lighting(scene, position, ray.time, rng, mode, pending, band);
         result = result + multiply(throughput, direct);
         ray = {position, sample_isotropic_direction(rng), ray.time, ray.cone.advanced(position - ray.origin)};
         previous_delta = false;
@@ -32,7 +32,7 @@ bool advance_path(const RenderScene& scene, PathState& path, Sampler& rng, int d
         return false;
     } else {
         const auto& material = scene.material(hit);
-        const double alpha = material.interaction_alpha(hit, ray);
+        const double alpha = material.interaction_alpha(hit, ray, band);
         if (alpha < 1 && (alpha == 0 || rng.next() >= alpha)) {
             if (++alpha_crossings > 4096) throw std::runtime_error("Alpha crossing limit exceeded");
             const Vec3 next_origin = ray.at(std::nextafter(hit.t, infinity)) + ray.direction * 1e-7;
@@ -53,7 +53,7 @@ bool advance_path(const RenderScene& scene, PathState& path, Sampler& rng, int d
         if (bounce == depth) return false;
 
         if (pending) direct_throughput = throughput;
-        const Vec3 direct = direct_lighting(scene, ray, hit, material, rng, mode, pending);
+        const Vec3 direct = direct_lighting(scene, ray, hit, material, rng, mode, pending, band);
         result = result + multiply(throughput, direct);
         const auto sampled = sample_bsdf(material, ray, hit, rng, band);
         if (sampled.pdf <= 0) return false;

@@ -14,7 +14,11 @@ struct V {
         return length > 0 ? *this*(1.f/length) : V{};
     }
 };
-struct Ray { V origin, direction; float time, minimum, maximum; };
+struct Ray {
+    V origin, direction;
+    float time, minimum, maximum;
+    unsigned shadow_band_bit = 2u;
+};
 struct Hit { float t = 0, u = 0, v = 0; int object = -1; };
 struct Triangle { V a, b, c, velocity; };
 struct Sphere { V center, velocity; float radius; };

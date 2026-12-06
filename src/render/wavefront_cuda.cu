@@ -85,7 +85,7 @@ __global__ void classify(SceneView s,Frame f,const int* ids,Path* paths,const fp
         return;
     }
     p.cone+=f.spread*distance*speed;
-    const float alpha=fp32::surface_alpha(s.geo,query,hit);
+    const float alpha=fp32::surface_alpha(s.geo,query,hit,1u << p.band);
     if(!(alpha>=0 && alpha<=1)) { atomicExch(&counts->error,1); return; }
     if(alpha<1 && (alpha==0 || p.rng.next()>=alpha)) {
         if(++p.crossings>4096) { atomicExch(&counts->error,2); return; }
@@ -144,7 +144,7 @@ __global__ void light_samples(SceneView s,Frame f,const int* ids,Path* paths,con
             }
         }
         const float limit=isfinite(distance)?fminf(distance-1e-5f,nextafterf(distance,-CUDART_INF_F)):distance;
-        rays[k]={o,d,p.ray.time,0,limit};
+        rays[k]={o,d,p.ray.time,0,limit,1u << p.band};
         const float medium=expf(-fog_segment(s.fog,rays[k],distance).tau);
         terms[k].weighted=multiply(eval.value,l.radiance)*(cosine*w*medium/l.pdf);
     }

@@ -6,6 +6,9 @@
 
 enum class Kind { diffuse, mirror, glass, emissive, principled, coated, thin_glass };
 enum class Wavelength { red = 650, green = 550, blue = 450 };  // Representative wavelengths in nm.
+inline constexpr unsigned wavelength_bit(Wavelength band) {
+    return band == Wavelength::red ? 1u : band == Wavelength::green ? 2u : 4u;
+}
 struct Material {
     Kind kind = Kind::diffuse;
     Vec3 color{0.75,0.75,0.75};
@@ -29,10 +32,9 @@ struct Material {
     bool has_continuous_bsdf() const { return kind == Kind::diffuse || kind == Kind::principled || kind == Kind::coated; }
     bool is_emitter() const { return kind == Kind::emissive; }
     double alpha(UV uv) const;
-    // Glass has no absorption in this model; a unit relative IOR at every
-    // wavelength makes even the covered part of the surface optically absent.
-    bool is_null_interface() const { return kind == Kind::glass && ior == 1 && cauchy_b == 0; }
-    double interaction_alpha(const HitRecord&, const Ray&) const;
+    // Solid glass has no absorption in this model. A matched band passes straight through.
+    bool is_null_interface(Wavelength band) const { return kind == Kind::glass && ior_at(band) == 1.0; }
+    double interaction_alpha(const HitRecord&, const Ray&, Wavelength) const;
     Vec3 albedo(UV uv, double lod=0) const { return texture ? texture->value(uv, lod) : color; }
 };
 struct BSDFSample {

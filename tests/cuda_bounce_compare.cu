@@ -117,7 +117,7 @@ void compare(const char* file,const char* csv) {
         shadow_start[i]=int(shadows.size());
         for(const auto& l:pending[i]) {
             const auto& seg=l.segment;
-            shadows.push_back({seg.ray.origin,seg.ray.direction,seg.ray.time,0,seg.distance-1e-5});
+            shadows.push_back({seg.ray.origin,seg.ray.direction,seg.ray.time,0,seg.distance-1e-5,wavelength_bit(l.band)});
         }
     }
     shadow_start[n]=int(shadows.size());

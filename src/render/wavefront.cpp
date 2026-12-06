@@ -155,8 +155,9 @@ QueueStats render_wavefront(const RenderScene& scene, Film& film, const RenderSe
                     if (lane.alpha_minimum > 0) queries[i].origin = lane.alpha_origin;
                 }
                 else {
-                    const auto& segment = lane.lights[lane.light_index].segment;
-                    queries[i] = query(segment.ray, 0, segment.distance - 1e-5);
+                    const auto& light = lane.lights[lane.light_index];
+                    queries[i] = query(light.segment.ray, 0, light.segment.distance - 1e-5);
+                    queries[i].shadow_band_bit = wavelength_bit(light.band);
                 }
             }
             gpu.intersect_batch(queries.data(), hits.data(), main_count, shadow_transmittance.data(), count-main_count);

@@ -7,9 +7,27 @@
 #include <iostream>
 #include <stdexcept>
 void check(bool condition,const char* label) { if(!condition) throw std::runtime_error(label); }
+void check_medium_spectral_shadow() {
+    World world;
+    Material glass;
+    glass.kind = Kind::glass;
+    glass.ior = 1;
+    glass.cauchy_b = 0.005;
+    world.materials = {glass};
+    world.scene.objects.push_back(Sphere{{0.5,0,0.5},0.12,0});
+    world.lights.points.push_back({{1,0,1},{pi,pi,pi}});
+    RenderScene scene(world);
+    for (auto band : {Wavelength::red, Wavelength::green, Wavelength::blue}) {
+        Sampler rng{42};
+        const auto value = medium_direct_lighting(scene, {0,0,0}, 0, rng, SamplingMode::nee, nullptr, band);
+        const double expected = band == Wavelength::green ? 0.125 : 0; // (pi / 2) * (1 / (4*pi))
+        check(std::abs(value.x-expected) < 1e-12, "Point light seen from a medium scattering event");
+    }
+}
 int main() {
     try {
         check_glass_shadow(render, 1e-6);
+        check_medium_spectral_shadow();
         check_diffuse_sidedness(render, 1e-6);
         Environment env;env.width=8;env.height=4;env.pixels.assign(32,{2,2,2});env.prepare();
         Sampler rng{81};double average_y=0,sum=0;

@@ -26,13 +26,13 @@ void add_light(const RenderScene& scene, const DirectLightSample& sample,
                std::vector<DirectLightSample>* pending, Vec3& result) {
     if (sample.segment.distance == 0) return;
     if (pending) pending->push_back(sample);
-    else result = result + sample.contribution(scene.visibility_to_light(sample.segment.ray, sample.segment.distance));
+    else result = result + sample.contribution(scene.visibility_to_light(sample.segment.ray, sample.segment.distance, sample.band));
 }
 }
 
 Vec3 direct_lighting(const RenderScene& scene, const Ray& incident, const HitRecord& hit,
                      const Material& material, Sampler& rng, SamplingMode mode,
-                     std::vector<DirectLightSample>* pending) {
+                     std::vector<DirectLightSample>* pending, Wavelength band) {
     if (mode == SamplingMode::bsdf || !material.has_continuous_bsdf()) return {};
 
     Vec3 result{};
@@ -44,21 +44,21 @@ Vec3 direct_lighting(const RenderScene& scene, const Ray& incident, const HitRec
 
         const double weight = light_weight(mode, light, bsdf.pdf);
         add_light(scene, {scene.shadow_segment(hit, light), multiply(bsdf.value, light.radiance),
-                          cosine, weight, light.pdf}, pending, result);
+                          cosine, weight, light.pdf, band}, pending, result);
     });
     return result;
 }
 
 Vec3 medium_direct_lighting(const RenderScene& scene, Vec3 position, double time,
                             Sampler& rng, SamplingMode mode,
-                     std::vector<DirectLightSample>* pending) {
+                            std::vector<DirectLightSample>* pending, Wavelength band) {
     if (mode == SamplingMode::bsdf) return {};
     Vec3 result{};
     scene.lights().sample_each(position, rng, [&](const LightSample& light) {
         if (light.pdf <= 0) return;
         const double weight = light_weight(mode, light, isotropic_phase_pdf);
         add_light(scene, {{{position, light.direction, time}, light.distance}, light.radiance,
-                          isotropic_phase_pdf, weight, light.pdf}, pending, result);
+                          isotropic_phase_pdf, weight, light.pdf, band}, pending, result);
     });
     return result;
 }

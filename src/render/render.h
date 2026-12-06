@@ -23,13 +23,13 @@ public:
     const Scene& geometry() const { return world_.scene; }
     const BVH& bvh() const { return bvh_.value(); }
     ShadowSegment shadow_segment(const HitRecord&, const LightSample&) const;
-    double visibility(const HitRecord&, const LightSample&) const;
-    double shadow_transmittance(Ray, double t_max) const;
-    double visibility_to_light(const Ray& shadow, double distance) const;
+    double visibility(const HitRecord&, const LightSample&, Wavelength band = Wavelength::green) const;
+    double shadow_transmittance(Ray, double t_max, Wavelength band = Wavelength::green) const;
+    double visibility_to_light(const Ray& shadow, double distance, Wavelength band = Wavelength::green) const;
 
 private:
     bool intersect_geometry(const Ray&, double minimum, double maximum, HitRecord&) const;
-    double surface_transmittance(const Ray&, double t_max) const;
+    double surface_transmittance(const Ray&, double t_max, Wavelength band) const;
     World world_;
     std::optional<BVH> bvh_;
     bool has_normal_maps_;

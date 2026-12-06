@@ -14,15 +14,22 @@ void check_glass_shadow(RenderFrame render_frame, double tolerance) {
     world.scene.objects.push_back(Triangle{{-5,-5,0},{5,-5,0},{0,5,0},0});
     world.lights.points.push_back({{1,0,1},{pi,pi,pi}});
     const double baseline = 0.5 / (2 * std::sqrt(2.0));
-    auto check_frame = [&](const char* label, double expected) {
+    auto check_rgb = [&](const char* label, Vec3 expected) {
         RenderScene scene(world);
         Film film(1,1);
         render_frame(scene, film, RenderSettings{1,1,1,42,SamplingMode::mis});
         const Vec3 rgb = film.pixels.front();
-        for (double channel : {rgb.x,rgb.y,rgb.z})
-            if (!(std::abs(channel - expected) <= tolerance))
-                throw std::runtime_error(std::string(label) + ": expected " + std::to_string(expected)
-                                         + ", got " + std::to_string(channel));
+        auto check_channel = [&](char channel, double actual, double target) {
+            if (!(std::abs(actual - target) <= tolerance))
+                throw std::runtime_error(std::string(label) + " " + channel + ": expected "
+                                         + std::to_string(target) + ", got " + std::to_string(actual));
+        };
+        check_channel('R', rgb.x, expected.x);
+        check_channel('G', rgb.y, expected.y);
+        check_channel('B', rgb.z, expected.z);
+    };
+    auto check_frame = [&](const char* label, double expected) {
+        check_rgb(label, {expected, expected, expected});
     };
     check_frame("Empty shadow segment", baseline);
     auto& blocker = world.materials[1];
@@ -34,10 +41,25 @@ void check_glass_shadow(RenderFrame render_frame, double tolerance) {
     check_frame("Refractive glass", 0);
     blocker.ior = 1;
     blocker.cauchy_b = 0.005;
-    check_frame("Dispersive glass", 0);
+    check_rgb("Green-matched shadow", {0, baseline, 0});
+    blocker.opacity = 0.5; // Two crossings, each with half coverage in the unmatched bands.
+    check_rgb("Half-covered dispersive sphere", {baseline * 0.25, baseline, baseline * 0.25});
+    blocker.opacity = 1;
+    auto match_band = [&](Wavelength band) {
+        blocker.ior = 0; // Evaluate the dispersion offset alone, then solve for n(band) = 1.
+        blocker.ior = 1 - blocker.ior_at(band);
+    };
+    match_band(Wavelength::red);
+    check_rgb("Red-matched shadow", {baseline, 0, 0});
+    match_band(Wavelength::blue);
+    check_rgb("Blue-matched shadow", {0, 0, baseline});
+    blocker.ior = 1.0 + 1e-9;
+    check_frame("Close but unmatched glass", 0);
+    blocker.ior = 1;
+    world.scene.objects.push_back(Sphere{{0,0,1},0.12,1});
+    check_rgb("Green-matched camera and shadow at depth one", {0, baseline, 0});
     blocker.cauchy_b = 0;
     // A second null sphere on the camera ray must not consume the only bounce.
-    world.scene.objects.push_back(Sphere{{0,0,1},0.12,1});
     check_frame("Index-matched camera and shadow interfaces", baseline);
 
     world.materials.emplace_back();

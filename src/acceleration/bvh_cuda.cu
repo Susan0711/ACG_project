@@ -174,7 +174,7 @@ __global__ void shadow_segments(DeviceBVH tree, fp32::GeometryView geo, const fp
             layers.maximum = ray.maximum;
             collect_layers(tree,geo.shadow,ray,axes,projection,layers);
             for (int j=0; j<layers.size; ++j) {
-                const float alpha = fp32::surface_alpha(geo,ray,layers.hits[j]);
+                const float alpha = fp32::surface_alpha(geo,ray,layers.hits[j],ray.shadow_band_bit);
                 if (!(alpha >= 0 && alpha <= 1)) { transmission = -2; break; }
                 transmission *= 1-alpha;
                 if (transmission == 0) break;
@@ -231,8 +231,11 @@ CudaBVH::CudaBVH(const BVH& bvh, const Scene& scene, const std::vector<Material>
     std::vector<float> texels;
     std::unordered_map<const Texture*,int> texture_indices;
     for (const auto& material : materials) {
-        if (material.is_null_interface()) {
-            alpha_materials.push_back({0, -1, 0});
+        unsigned null_bands = 0;
+        for (auto band : {Wavelength::red, Wavelength::green, Wavelength::blue})
+            if (material.is_null_interface(band)) null_bands |= wavelength_bit(band);
+        if (null_bands == 7u) {
+            alpha_materials.push_back({0, -1, 0, null_bands});
             continue;
         }
         if (material.is_emitter() && (material.opacity != 1 || material.opacity_map))
@@ -256,7 +259,7 @@ CudaBVH::CudaBVH(const BVH& bvh, const Scene& scene, const std::vector<Material>
             }
         }
         alpha_materials.push_back({float(material.opacity),texture,
-                                   material.kind == Kind::thin_glass ? float(material.ior) : 0.f});
+                                   material.kind == Kind::thin_glass ? float(material.ior) : 0.f, null_bands});
     }
     // Refit the same DFS topology to enclose the rounded leaves.
     for (std::size_t end = nodes.size(); end > 0; --end) {
@@ -299,7 +302,7 @@ CudaBVH::CudaBVH(const BVH& bvh, const Scene& scene, const std::vector<Material>
             const auto& m = materials.at(material);
             auto& surface = surfaces[src.object];
             surface = {material,n.shape};
-            if (!m.is_null_interface() && m.kind != Kind::thin_glass && !m.opacity_map && m.opacity == 1)
+            if (alpha_materials[material].null_bands == 0 && m.kind != Kind::thin_glass && !m.opacity_map && m.opacity == 1)
                 surface.material = -1;
             if (n.shape >= 0 && alpha_materials[material].texture >= 0 && m.opacity_map->type != Texture::Type::constant) {
                 const auto& t = std::get<Triangle>(shape);
@@ -384,7 +387,7 @@ void CudaBVH::intersect_batch(const RayQuery* queries, GeometryHit* hits, int ma
         // Inward rounding preserves the caller's closed interval. In particular,
         // nextafter(previous_t,+inf) excludes that hit after conversion to float.
         g.host_queries[i] = {pack(r.origin-g.origin),pack(r.direction),static_cast<float>(r.time),
-                             directed_float(r.minimum,false),directed_float(r.maximum,true)};
+                             directed_float(r.minimum,false),directed_float(r.maximum,true),r.shadow_band_bit};
     }
     check(cudaMemcpy(g.queries.ptr, g.host_queries.data(), count*sizeof(fp32::Ray), cudaMemcpyHostToDevice), "upload rays");
     check(cudaEventRecord(g.begin.handle), "record start");

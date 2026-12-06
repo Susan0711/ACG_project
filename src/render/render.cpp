@@ -82,26 +82,26 @@ ShadowSegment RenderScene::shadow_segment(const HitRecord& hit, const LightSampl
     return {shadow, distance};
 }
 
-double RenderScene::visibility(const HitRecord& hit, const LightSample& light) const {
+double RenderScene::visibility(const HitRecord& hit, const LightSample& light, Wavelength band) const {
     const auto segment = shadow_segment(hit, light);
-    return segment.distance == 0 ? 0 : visibility_to_light(segment.ray, segment.distance);
+    return segment.distance == 0 ? 0 : visibility_to_light(segment.ray, segment.distance, band);
 }
 
-double RenderScene::visibility_to_light(const Ray& shadow, double distance) const {
+double RenderScene::visibility_to_light(const Ray& shadow, double distance, Wavelength band) const {
     // Exclude the sampled light surface from blockers, but attenuate the full segment.
-    return medium().transmittance(shadow, distance) * surface_transmittance(shadow, distance - 1e-5);
+    return medium().transmittance(shadow, distance) * surface_transmittance(shadow, distance - 1e-5, band);
 }
 
-double RenderScene::shadow_transmittance(Ray ray, double t_max) const {
-    return medium().transmittance(ray, t_max) * surface_transmittance(ray, t_max);
+double RenderScene::shadow_transmittance(Ray ray, double t_max, Wavelength band) const {
+    return medium().transmittance(ray, t_max) * surface_transmittance(ray, t_max, band);
 }
 
-double RenderScene::surface_transmittance(const Ray& ray, double distance) const {
+double RenderScene::surface_transmittance(const Ray& ray, double distance, Wavelength band) const {
     double transmission = 1, minimum = 0;
     for (int crossing = 0; crossing < 4096; ++crossing) {
         HitRecord hit;
         if (!intersect_geometry(ray, minimum, distance, hit)) return transmission;
-        transmission *= 1 - material(hit).interaction_alpha(hit, ray);
+        transmission *= 1 - material(hit).interaction_alpha(hit, ray, band);
         if (transmission == 0) return 0;
         minimum = std::nextafter(hit.t, std::numeric_limits<double>::infinity());
     }

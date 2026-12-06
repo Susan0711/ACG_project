@@ -7,6 +7,7 @@ namespace fp32 { struct Ray; struct Hit; struct GeometryView; }
 struct RayQuery {
     Vec3 origin, direction;
     double time, minimum, maximum;
+    unsigned shadow_band_bit = 2u; // R=1, G=2, B=4. Closest-hit queries ignore this field.
 };
 struct GeometryHit {
     HitParameters parameters{};
