@@ -1,4 +1,4 @@
-#include "io/assets.h"
+#include "scene/assets.h"
 #include "factories.h"
 namespace {
 struct Builder {

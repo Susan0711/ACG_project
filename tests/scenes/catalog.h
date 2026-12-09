@@ -1,5 +1,5 @@
 #pragma once
-#include "world.h"
+#include "scene/world.h"
 #include <iosfwd>
 #include <string_view>
 #include <vector>

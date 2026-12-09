@@ -1,5 +1,6 @@
 #pragma once
-#include "render_scene.h"
+#include "cpu/render.h"
+#include "cpu/materials/material.h"
 #include <stdexcept>
 
 template<class RenderFrame>

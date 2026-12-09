@@ -4,21 +4,24 @@
 
 **渲染流程**　读取 JSON、OBJ 和贴图 → 装配 `World` → 建立包围盒层次结构（BVH）→ 逐像素采样并追踪光路 → 对线性 RGB 取平均 → 写出 `path.ppm`。
 
+从 Basic 版本回来看代码，可以先读[从一个像素读懂 A、B、C](docs/RENDERER_GUIDE.md)，再按下面的命令运行同一份场景。
+
 ## 构建与运行
 
 从含有 `CMakeLists.txt`、`scene/` 和 `assets/` 的项目根目录开始。以下两套命令都构建 Release 版本，并用四个 CPU 线程运行同一份 `forest.json`。构建需要 CMake 3.16 或更高版本，以及支持 C++17 的编译器。JSON 解析库已随仓库提供。
 
-首次从源码运行时，`cmake -S . -B build-local` 根据项目配置生成构建文件，`cmake --build` 编译并链接出 `path_tracer`。之后只改 JSON、OBJ 或贴图时，直接用已有的可执行文件重新渲染即可。改了 C++ 源码再执行构建命令。
+首次从源码运行时，`cmake -S . -B ../tmp/acg-build/cpu` 根据项目配置生成构建文件，`cmake --build` 编译并链接出 `path_tracer`。之后只改 JSON、OBJ 或贴图时，直接用已有的可执行文件重新渲染即可。改了 C++ 源码再执行构建命令。
 
 ### Windows · PowerShell
 
 将 CMake 和 MinGW-w64 的 `g++`、`mingw32-make` 加入 PATH 后运行以下命令。
 
 ```powershell
-cmake -S . -B build-local -G "MinGW Makefiles" -DCMAKE_CXX_COMPILER=g++ -DCMAKE_BUILD_TYPE=Release
-cmake --build build-local --target path_tracer --parallel
-Push-Location build-local
-.\path_tracer.exe --scene ..\scene\forest.json --threads 4
+cmake -S . -B ../tmp/acg-build/cpu -G "MinGW Makefiles" -DCMAKE_CXX_COMPILER=g++ -DCMAKE_BUILD_TYPE=Release
+cmake --build ../tmp/acg-build/cpu --target path_tracer --parallel
+$scene = (Resolve-Path scene/forest.json).Path
+Push-Location ../tmp/acg-build/cpu
+.\path_tracer.exe --scene $scene --threads 4
 Pop-Location
 ```
 
@@ -27,12 +30,13 @@ Pop-Location
 首次配置可用 `xcode-select --install` 安装 Apple 命令行工具，安装完成后继续。已使用 Homebrew 的机器可用 `brew install cmake` 安装 CMake。[Apple 命令行工具](https://developer.apple.com/documentation/xcode/installing-the-command-line-tools/) · [Homebrew 的 CMake 配方](https://formulae.brew.sh/formula/cmake)
 
 ```sh
-cmake -S . -B build-local -G "Unix Makefiles" -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_BUILD_TYPE=Release
-cmake --build build-local --target path_tracer --parallel
-(cd build-local && ./path_tracer --scene ../scene/forest.json --threads 4)
+cmake -S . -B ../tmp/acg-build/cpu -G "Unix Makefiles" -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_BUILD_TYPE=Release
+cmake --build ../tmp/acg-build/cpu --target path_tracer --parallel
+scene_file="$PWD/scene/forest.json"
+(cd ../tmp/acg-build/cpu && ./path_tracer --scene "$scene_file" --threads 4)
 ```
 
-程序把 `path.ppm` 写入**运行时的工作目录**，所以上述命令的输出位置都是 `build-local/path.ppm`。再次运行前，先给该文件改名或换一个空目录。写入器遇到同名文件会报错并保留原文件。
+程序把 `path.ppm` 写入**运行时的工作目录**，所以上述命令的输出位置都是 `../tmp/acg-build/cpu/path.ppm`。再次运行前，先给该文件改名或换一个空目录。写入器遇到同名文件会报错并保留原文件。
 
 | 命令行参数 | 用法 |
 | --- | --- |
@@ -145,15 +149,15 @@ cmake --build build-local --target path_tracer --parallel
 4. **自发光 `emissive`**。灯芯使用 `{"type": "emissive", "color": [9, 3.1, 0.65]}`。这里的 `color` 给出表面自身发出的光。路径击中正面就累加发光贡献，击中背面则贡献为零，两种情况都在这里终止。若希望积分器从其他表面直接向一块发光面采样，可在 `lights[]` 中定义 `area` 灯。
 5. **Principled BSDF `principled`**。例如 `{"type": "principled", "color": [0.8, 0.32, 0.12], "metallic": 0.7, "roughness": 0.35}`。金属度为 0 时，底色决定漫反射颜色，正视表面的镜面反射率为 4%。金属度为 1 时，只保留由底色着色的微表面反射。提高粗糙度会拓宽高光，使倒影更模糊。
 
-材质名负责把配置和网格连起来。例如，`forest.json` 中的 `objects[0].material` 引用 `"stone"`，加载器便将这份漫反射材质绑定到 `rock.obj` 的每个三角形上。[石头场景](scene/forest.json) · [观测站材质配置](scene/tidewatch.json) · [材质参数解析](src/materials/material_reader.cpp) · [散射实现](src/materials/material.cpp) · [发光命中处理](src/render/path_integrator.cpp)
+材质名负责把配置和网格连起来。例如，`forest.json` 中的 `objects[0].material` 引用 `"stone"`，加载器便将这份漫反射材质绑定到 `rock.obj` 的每个三角形上。[石头场景](scene/forest.json) · [观测站材质配置](scene/tidewatch.json) · [材质参数解析](src/scene/material_reader.cpp) · [散射实现](src/cpu/materials/material.cpp) · [发光命中处理](src/cpu/path_integrator.cpp)
 
 ### 网格和贴图格式
 
-OBJ 使用三角面。`v` 存顶点位置，`vt` 存二维纹理坐标，`vn` 存法线。`f` 的三个面角可用 `v`、`v/vt`、`v//vn` 或 `v/vt/vn` 分别引用这些数据。三个角都有法线时，程序在命中点插值着色法线，否则使用面法线。颜色贴图使用 P3 PPM，加载时从 sRGB 转为线性 RGB。覆盖率贴图同样使用 P3，红通道直接作为线性覆盖率。[岩石网格](assets/rock.obj) · [OBJ 读取](src/io/assets.cpp) · [贴图读取](src/textures/texture.cpp)
+OBJ 使用三角面。`v` 存顶点位置，`vt` 存二维纹理坐标，`vn` 存法线。`f` 的三个面角可用 `v`、`v/vt`、`v//vn` 或 `v/vt/vn` 分别引用这些数据。三个角都有法线时，程序在命中点插值着色法线，否则使用面法线。颜色贴图使用 P3 PPM，加载时从 sRGB 转为线性 RGB。覆盖率贴图同样使用 P3，红通道直接作为线性覆盖率。[岩石网格](assets/rock.obj) · [OBJ 读取](src/scene/assets.cpp) · [贴图读取](src/scene/texture.cpp)
 
 ## `main()` 的调用流程
 
-执行 `path_tracer` 后，程序从 `src/main.cpp` 的 `main()` 开始。下面按执行顺序列出它直接调用的函数，以及每一步交给下一步的数据。[主入口](src/main.cpp)
+执行 `path_tracer` 后，程序从 `apps/offline/main.cpp` 的 `main()` 开始。下面按执行顺序列出它直接调用的函数，以及每一步交给下一步的数据。[主入口](apps/offline/main.cpp)
 
 ```text
 main(argc, argv)
@@ -167,7 +171,7 @@ main(argc, argv)
 
 ### 1. 命令行参数与场景路径解析
 
-`parse_arguments()` 逐对读取命令行选项。`main()` 将指定的 `spp` 和线程数应用到 `RenderSettings`，给单独的场景文件名补上 `scene/` 前缀。加载 JSON 后再逐轴确定画布尺寸，优先级为命令行、场景 `film`、默认尺寸。最大反弹深度 16、随机种子 1 和默认的直接光采样模式 NEE 均来自 `RenderSettings`。[参数解析](src/main.cpp) · [渲染设置](src/render_scene.h)
+`parse_arguments()` 逐对读取命令行选项。`main()` 将指定的 `spp` 和线程数应用到 `RenderSettings`，给单独的场景文件名补上 `scene/` 前缀。加载 JSON 后再逐轴确定画布尺寸，优先级为命令行、场景 `film`、默认尺寸。最大反弹深度 16、随机种子 1 和默认的直接光采样模式 NEE 均来自 `RenderSettings`。[参数解析](apps/offline/options.cpp) · [渲染设置](src/common/render_settings.h)
 
 ### 2. `World` 对象的构建
 
@@ -183,17 +187,17 @@ load_scene_file(path)
 └── add_light()                                    将这盏点光源登记到 world.lights.points
 ```
 
-加载器先为 `stone` 分配编号 0，把材质存入 `world.materials[0]`。随后处理 JSON 的 `objects[0]`，按名字查到编号 0，把它连同 OBJ 路径和位置交给 `load_obj()`。所以一条 JSON 摆放记录导入后，对应 `world.scene.objects` 中的八个三角形，每个三角形都带有材质编号和各面角的 UV。点光源只登记位置和强度。如果场景换用面光源，`add_light()` 会调用 `World::add_area()`，再登记发光材质和两个可以被射线击中的灯面三角形。[场景装配](src/scene_init.cpp) · [材质读取](src/materials/material_reader.cpp) · [OBJ 导入](src/io/assets.cpp) · [面光源登记](src/world.cpp)
+加载器先为 `stone` 分配编号 0，把材质存入 `world.materials[0]`。随后处理 JSON 的 `objects[0]`，按名字查到编号 0，把它连同 OBJ 路径和位置交给 `load_obj()`。所以一条 JSON 摆放记录导入后，对应 `world.scene.objects` 中的八个三角形，每个三角形都带有材质编号和各面角的 UV。点光源只登记位置和强度。如果场景换用面光源，`add_light()` 会调用 `World::add_area()`，再登记发光材质和两个可以被射线击中的灯面三角形。[场景装配](src/scene/scene_loader.cpp) · [材质读取](src/scene/material_reader.cpp) · [OBJ 导入](src/scene/assets.cpp) · [面光源登记](src/scene/world.cpp)
 
 ### 3. BVH 构建与 `Film` 初始化
 
-`RenderScene` 的构造函数接管 `World`，按相机快门区间调用一次 `BVH::build()`。`bounds()` 先计算每个三角形在该区间内的包围盒，局部函数 `build_range` 合并当前组的包围盒，默认按 SAH 选择分割位置，显式选择 `median` 时沿最长轴按盒中心排序并从中间分组，递归到每个叶节点只存一个图元索引。稍后每条射线查询的都是这棵树。[RenderScene 构造](src/render/render.cpp) · [BVH 建树与遍历](src/acceleration/bvh.cpp)
+`RenderScene` 的构造函数接管 `World`，按相机快门区间调用一次 `BVH::build()`。`bounds()` 先计算每个三角形在该区间内的包围盒，局部函数 `build_range` 合并当前组的包围盒，默认按 SAH 选择分割位置，显式选择 `median` 时沿最长轴按盒中心排序并从中间分组，递归到每个叶节点只存一个图元索引。稍后每条射线查询的都是这棵树。[RenderScene 构造](src/scene/world.cpp) · [BVH 建树与遍历](src/accel/bvh_sah.cpp)
 
-接下来 `main()` 按已解析的宽高创建 `Film`。例如 `forest.json` 省略了 `film`，按默认参数运行时画布为 256 × 256，共 65,536 个像素。工作线程共享只读的 `RenderScene`，将各自负责的像素写入同一个 `Film`。[场景查询接口](src/render/render.h) · [Film 定义](src/render/film.h)
+接下来 `main()` 按已解析的宽高创建 `Film`。例如 `forest.json` 省略了 `film`，按默认参数运行时画布为 256 × 256，共 65,536 个像素。工作线程共享只读的 `RenderScene`，将各自负责的像素写入同一个 `Film`。[场景查询接口](src/scene/world.h) · [Film 定义](src/film/film.h)
 
 ### 4. 工作线程的图块分配与像素采样
 
-顶层的 `render_scene.cpp` 实现整帧入口 `render()`。它分配图块、发起相机采样，并对每条射线调用 `integrate()`。积分器通过 `RenderScene::intersect()` 查找最近命中，直接光计算通过 `RenderScene::visibility()` 查询到光源的透过率。这两个查询都实现在 `render/render.cpp`。[整帧调度](src/render_scene.cpp) · [路径积分](src/render/path_integrator.cpp) · [场景查询](src/render/render.cpp)
+`cpu/render.cpp` 实现整帧入口 `render()`。它分配图块、发起相机采样，并对每条射线调用 `integrate()`。积分器通过 `RenderScene::intersect()` 查找最近命中，直接光计算通过 `RenderScene::visibility()` 查询到光源的透过率。这两个查询都实现在 `scene/world.cpp`。[整帧调度](src/cpu/render.cpp) · [路径积分](src/cpu/path_integrator.cpp) · [场景查询](src/cpu/surface.cpp)
 
 ```text
 render(scene, film, settings)
@@ -208,11 +212,11 @@ render(scene, film, settings)
 └── join() 等待所有工作线程结束，返回 main()
 ```
 
-`Camera::generate()` 用相机朝向、垂直视场角和画幅宽高比，把画面坐标 `(u, v)` 换成世界空间中的射线方向。`forest.json` 使用针孔和固定快门，每条相机射线从 `[0, 1, 4]` 出发，时刻为 0。其他场景如果设置了光圈或快门区间，`Camera::sample()` 还会采样镜头位置或射线时刻。每份样本的随机序列由种子、像素编号和样本编号决定，因此改变线程数只会改变由哪个线程领取图块。[线程与像素循环](src/render_scene.cpp) · [相机射线](src/render/camera.cpp)
+`Camera::generate()` 用相机朝向、垂直视场角和画幅宽高比，把画面坐标 `(u, v)` 换成世界空间中的射线方向。`forest.json` 使用针孔和固定快门，每条相机射线从 `[0, 1, 4]` 出发，时刻为 0。其他场景如果设置了光圈或快门区间，`Camera::sample()` 还会采样镜头位置或射线时刻。每份样本的随机序列由种子、像素编号和样本编号决定，因此改变线程数只会改变由哪个线程领取图块。[线程与像素循环](src/cpu/render.cpp) · [相机射线](src/cpu/camera.cpp)
 
 ### 5. 单条光路的积分
 
-以下展开一次命中岩石、点光源位于受光侧的反弹。`integrate()` 用循环追踪同一条路径，维护两个 RGB 值。`result` 累加已经收到的光，`throughput` 记录沿途各次散射相乘的权重。[路径积分循环](src/render/path_integrator.cpp)
+以下展开一次命中岩石、点光源位于受光侧的反弹。`integrate()` 用循环追踪同一条路径，维护两个 RGB 值。`result` 累加已经收到的光，`throughput` 记录沿途各次散射相乘的权重。[路径积分循环](src/cpu/path_integrator.cpp)
 
 ```text
 integrate(scene, ray, ...)
@@ -235,21 +239,21 @@ integrate(scene, ray, ...)
 
 #### 射线求交与命中记录
 
-`Triangle::intersect()` 用命中点的重心坐标插值 UV。最终留下的 `HitRecord` 包含最近命中的位置、法线、UV 和材质编号。若整条射线都未命中，积分器改调 `Lighting::escape()` 查询背景，计入贡献后结束这条路径。命中自发光面时则检查正反面，计入正面的发光贡献后结束。[图元求交](src/core/geometry.cpp) · [命中记录](src/core/ray.h) · [背景查询](src/lighting/lights.cpp)
+`Triangle::intersect()` 用命中点的重心坐标插值 UV。最终留下的 `HitRecord` 包含最近命中的位置、法线、UV 和材质编号。若整条射线都未命中，积分器改调 `Lighting::escape()` 查询背景，计入贡献后结束这条路径。命中自发光面时则检查正反面，计入正面的发光贡献后结束。[图元求交](src/core/geometry.cpp) · [命中记录](src/core/ray.h) · [背景查询](src/cpu/lighting/lights.cpp)
 
 #### 直接光照与可见性查询
 
-相机射线确定石头表面的可见点。计算该点接收的直接光时，还需检查它与光源之间的遮挡。`evaluate_bsdf()` 用命中点的贴图反照率求出漫反射系数，`visibility()` 则向点光源发出阴影射线，只检查命中点到灯之间的线段，遇到遮挡层就将透过率乘以 `1 − α`。`direct_lighting()` 根据材质、入射光、入射角和可见性返回直接光贡献，积分器以 `result += throughput × direct` 逐通道累加。[直接光计算](src/render/direct_lighting.cpp) · [逐灯采样](src/lighting/lights.h) · [阴影查询](src/render/render.cpp)
+相机射线确定石头表面的可见点。计算该点接收的直接光时，还需检查它与光源之间的遮挡。`evaluate_bsdf()` 用命中点的贴图反照率求出漫反射系数，`visibility()` 则向点光源发出阴影射线，只检查命中点到灯之间的线段，遇到遮挡层就将透过率乘以 `1 − α`。`direct_lighting()` 根据材质、入射光、入射角和可见性返回直接光贡献，积分器以 `result += throughput × direct` 逐通道累加。[直接光计算](src/cpu/direct_lighting.cpp) · [逐灯采样](src/cpu/lighting/lights.h) · [阴影查询](src/cpu/surface.cpp)
 
 #### 散射采样与路径终止
 
-对石头的漫反射材质，`sample_bsdf()` 按余弦加权分布抽取漫反射方向，返回的权重是该 UV 处的反照率。积分器将权重乘入 `throughput`，用 `spawn()` 生成保持原采样时刻的新射线。从第四次散射起，俄罗斯轮盘赌按路径权重决定是否继续，存活路径除以存活概率作补偿。路径结束时，`integrate()` 把 `result` 返回给第 4 步的样本循环。[材质散射](src/materials/material.cpp) · [路径积分](src/render/path_integrator.cpp)
+对石头的漫反射材质，`sample_bsdf()` 按余弦加权分布抽取漫反射方向，返回的权重是该 UV 处的反照率。积分器将权重乘入 `throughput`，用 `spawn()` 生成保持原采样时刻的新射线。从第四次散射起，俄罗斯轮盘赌按路径权重决定是否继续，存活路径除以存活概率作补偿。路径结束时，`integrate()` 把 `result` 返回给第 4 步的样本循环。[材质散射](src/cpu/materials/material.cpp) · [路径积分](src/cpu/path_integrator.cpp)
 
 ### 6. 颜色编码与 PPM 输出
 
-所有像素算完后，控制回到 `main()`，它调用 `film.write("path.ppm")`。对每个颜色通道，`Film::write()` 先应用曝光，将非负值 `x` 按 `x / (1 + x)` 压缩到显示范围，再作 sRGB 编码、量化成 0–255 的整数，依次写入 P3 文件。显示变换作用于已经平均好的像素。[写出实现](src/render/film.cpp)
+所有像素算完后，控制回到 `main()`，它调用 `film.write("path.ppm")`。对每个颜色通道，`Film::write()` 先应用曝光，将非负值 `x` 按 `x / (1 + x)` 压缩到显示范围，再作 sRGB 编码、量化成 0–255 的整数，依次写入 P3 文件。显示变换作用于已经平均好的像素。[写出实现](src/film/film.cpp)
 
-场景 JSON 可配置点光、面光和 HDR 环境光。使用 `--mode mis` 可对面光源和 HDR 环境光启用多重重要性采样。[直接光估计](src/render/direct_lighting.cpp)
+场景 JSON 可配置点光、面光和 HDR 环境光。使用 `--mode mis` 可对面光源和 HDR 环境光启用多重重要性采样。[直接光估计](src/cpu/direct_lighting.cpp)
 
 ## 场景示例
 
@@ -271,33 +275,41 @@ integrate(scene, ray, ...)
 | [coated_material.json](scene/coated_material.json) | 从左到右为裸基底、透明清漆和有色吸收清漆。调整涂层粗糙度与厚度，观察高光及下层衰减。 |
 | [tidewatch.json](scene/tidewatch.json) | 潮汐观测站将塔楼、码头、海面和帆船组合在一份 JSON 中。海面用带法线的波浪网格配合镜面材质，船的多个部件共用平移速度。 |
 
-## 项目结构
+## 项目结构（Q9）
 
 ```text
-scene/                   可直接交给 --scene 的 JSON 场景
-assets/                  OBJ 网格、颜色与覆盖率贴图、环境贴图
+apps/
+├── offline/             JSON 离线渲染入口与原有法线预览程序
+├── viewer/              预留交互窗口和推流入口（M2、M5）
+└── bench/main.cpp       现有 bvh_compare 的命令行入口
 src/
-├── main.cpp             path_tracer 命令入口
-├── scene_init.cpp       从 JSON 装配 World
-├── world.*              相机、几何、材质、光源，以及面光源登记
-├── render_scene.*       整帧入口 render() 和 RenderSettings，调度工作线程并写入 Film 像素
-├── core/                向量、随机采样、射线、命中记录与图元求交
-├── acceleration/        BVH 构建和遍历
-├── io/                  OBJ 导入与 JSON 字段校验
-├── materials/           材质参数解析、散射求值与方向采样
-├── textures/            P3 贴图读取与 UV 查询
-├── lighting/            点光源、面光源与环境光采样
-├── render/
-│   ├── render.*         RenderScene 持有 World 和 BVH，提供求交与阴影透过率查询
-│   ├── camera.*         相机射线、镜头与快门采样
-│   ├── path_integrator.* 逐次追踪路径并累加辐射亮度
-│   ├── direct_lighting.* 光源采样与直接光估计
-│   └── film.*           保存线性 RGB 像素并输出图像
-└── test/                独立的 normal_preview 法线检查程序
-tests/                   单元测试、命令行测试、BVH 与 MIS 对照程序及 C++ 内置回归场景
-third_party/nlohmann/    随项目分发的 JSON 解析库
-docs/                    设计、素材来源与阶段记录
+├── core/                向量、射线、采样、求交数学与基础几何
+├── scene/               scene_desc.h、scene_loader.*、assets.*、world.*
+├── accel/               bvh_sah.* 建树；traversal.* 最近命中与透明阴影
+│                        bvh_gpu_build.cu 和 bvh_wide.h 预留给 M1
+├── cpu/                 FP64 积分、直接光、介质、相机、像素循环
+│   ├── materials/
+│   ├── textures/
+│   └── lighting/
+├── gpu/                 renderer.*、device_scene.*、path_state.cuh、profiler.cuh
+│   ├── kernels/         generate、intersect、shade、shadow、accumulate
+│   └── shading/         FP32 BSDF、介质和光照
+├── realtime/            预留帧预算、G-buffer、SVGF 与 ReSTIR DI
+├── film/                线性 RGB 与 PPM/PFM 写出
+└── common/              两端共用的设置、平台声明和云密度函数
+web/                     预留浏览器显示与输入回传（M5）
+scene/、assets/          正式 JSON 与网格、纹理等输入
+tests/
+├── unit/                CPU、场景加载和离线 CLI 回归
+├── parity/              CPU/GPU、BVH、采样对照与 C1/C2 主机侧参考
+└── scenes/              测试场景与固定输入
+bench/                   基准运行说明；后续配置、结果和绘图脚本
+docs/                    架构阅读指南、素材来源与阶段记录（旧版说明在 history/）
 ```
+
+`World` 持有场景数据，`RenderScene::description()` 提供按值返回的只读 POD 视图。CPU 与 GPU 共用场景参数、相机和已建好的 BVH。CPU 在主机上逐样本积分，GPU 上传时将共享数据打包成 FP32，再由自己的内核渲染。一次上传可以连续调用多次 `render_frame`，每次传入相机和采样数，每次得到一张完整图。构建选项为 `ACG_CUDA`、`BUILD_TESTING` 和为 M2 预留的 `ACG_VIEWER`。可运行的基准沿用 `bvh_compare` 命令。[场景视图](src/scene/scene_desc.h) · [阅读指南](docs/RENDERER_GUIDE.md) · [基准](bench/README.md)
+
+三套重建场景位于 `scene/reconstructions/`，各自附有模型、贴图和运行说明。构建示例统一写入仓库外的 `../tmp/acg-build/`。本机旧渲染在 `../tmp/acg-project-local/renders/`，历次构建中保留的场景和结果在 `../tmp/acg-project-local/history/legacy-builds/`。
 
 ### A1：SAH 加速结构
 
@@ -357,21 +369,22 @@ CPU 后端使用 FP64。当前 `--backend=gpu` 使用 C3：CPU 加载场景、�
 
 ### C1：单独针对 BVH intersection 的 kernel
 
-CPU 建立覆盖快门区间的 SAH BVH。CUDA 后端将场景转换为局部坐标，每个线程为一条射线顺序遍历 DFS 节点，包围盒未命中时跳过整棵子树。叶子测试三角形或球，返回最近命中的图元编号、距离和重心坐标。CPU 根据这些参数还原命中并处理材质、MIS、介质、色散和轮盘赌。[CUDA 求交](src/acceleration/intersection_fp32.cuh) · [路径积分](src/render/path_integrator.cpp)
+CPU 建立覆盖快门区间的 SAH BVH。CUDA 后端将场景转换为局部坐标，每个线程为一条射线顺序遍历 DFS 节点，包围盒未命中时跳过整棵子树。叶子测试三角形或球，返回最近命中的图元编号、距离和重心坐标。CPU 根据这些参数还原命中并处理材质、MIS、介质、色散和轮盘赌。[CUDA 求交](src/accel/traversal.cuh) · [路径积分](src/cpu/path_integrator.cpp)
 
-主路径队列最多容纳 32,768 条路径，每个 block 有 256 个线程。初始射线按 16 × 16 图块、样本编号和图块内的像素行排列。返回命中后，CPU 整理继续反弹及穿过透明表面的主路径，将待续查的阴影和就绪主射线分别紧凑排列，再合并为一次求交调用。半透明遮挡逐次推进交点下界并累乘透射率，只有所属的路径等待该阴影；其他路径可以继续反弹或结束。同一样本保留自己的随机数状态；像素按样本编号累加。[批次调度](src/render/wavefront.cpp)
+主路径队列最多容纳 32,768 条路径，每个 block 有 256 个线程。初始射线按 16 × 16 图块、样本编号和图块内的像素行排列。返回命中后，CPU 整理继续反弹及穿过透明表面的主路径，将待续查的阴影和就绪主射线分别紧凑排列，再合并为一次求交调用。半透明遮挡逐次推进交点下界并累乘透射率，只有所属的路径等待该阴影；其他路径可以继续反弹或结束。同一样本保留自己的随机数状态；像素按样本编号累加。[批次调度](tests/parity/host_wavefront.cpp)
 
 `--gpu-refill-threshold N` 控制何时补充相机路径，只对 `--backend=gpu` 生效。范围为 0 到 32,768。默认值 **8,192** 取容量的四分之一，参考 Cycles 的活跃主路径比例。正在等待自身直接光贡献的路径也占一个活动槽。每轮开始时，如果队列已空或活动槽数严格低于 N，就从剩余相机样本补到容量。N 为 0 时，当前组跑空才取下一组。最后只剩少量射线时按实际数量发射。为控制有序成像的内存占用，每处理至多 262,144 个相机样本就归并一次颜色。[Cycles 调度源码](https://github.com/blender/blender/blob/main/intern/cycles/integrator/path_trace_work_gpu.cpp)
 
 在具有 CUDA 12.8 工具链、CMake 3.18 以上和 OpenMP 的 Linux RTX 5090 机器上，可用以下命令复现 CPU/GPU 同配置对照。两次运行使用各自的空输出目录。CPU 构建沿用文首命令，默认后端为 CPU。
 
 ```sh
-cmake -S . -B build-cuda -DCMAKE_BUILD_TYPE=Release -DACG_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=120
-cmake --build build-cuda --parallel
-ctest --test-dir build-cuda --output-on-failure
-mkdir -p compare/cpu compare/gpu
-(cd compare/cpu && ../../build-cuda/path_tracer --scene ../../scene/tidewatch.json --backend=cpu --width 160 --height 90 --spp 32 --threads 8 --mode mis)
-(cd compare/gpu && ../../build-cuda/path_tracer --scene ../../scene/tidewatch.json --backend=gpu --width 160 --height 90 --spp 32 --threads 8 --mode mis)
+cmake -S . -B ../tmp/acg-build/cuda -DCMAKE_BUILD_TYPE=Release -DACG_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=120
+cmake --build ../tmp/acg-build/cuda --parallel
+ctest --test-dir ../tmp/acg-build/cuda --output-on-failure
+scene_file="$PWD/scene/tidewatch.json"
+mkdir -p ../tmp/acg-build/cuda/compare/cpu ../tmp/acg-build/cuda/compare/gpu
+(cd ../tmp/acg-build/cuda/compare/cpu && ../../path_tracer --scene "$scene_file" --backend=cpu --width 160 --height 90 --spp 32 --threads 8 --mode mis)
+(cd ../tmp/acg-build/cuda/compare/gpu && ../../path_tracer --scene "$scene_file" --backend=gpu --width 160 --height 90 --spp 32 --threads 8 --mode mis)
 ```
 
 C2 版本的 GPU 日志记录准备显存的 `gpu_prepare_seconds` 和完整渲染的 `render_seconds`。`kernel_ms` 累计各批 CUDA 工作区间，C2 包含主射线求交和阴影可见性查询。`batch_ms` 还包含打包、传输和回收结果。这两项均包含在渲染区间中。`queries` 统计主机提交的射线条目，`batches` 统计提交批次。
@@ -382,13 +395,13 @@ C2 版本的 GPU 日志记录准备显存的 `gpu_prepare_seconds` 和完整渲�
 
 ### C2：整条阴影射线的可见性查询
 
-CPU 将起点、方向、快门时间和到光源的距离区间一次交给 GPU。一个 CUDA 线程负责一条阴影段，一次遍历最多收集最近的 8 层，按距离累乘 `T *= 1 - alpha`。遇到完全遮挡就返回 0，穿过 8 层后仍有剩余区间则继续遍历。CPU 每段只接收一个 FP32 表面透射率，再乘上介质透射率并累加该光源的贡献。C2 随 `--backend=gpu` 启用，沿用 C1 的补队列阈值。[阴影遍历](src/acceleration/bvh_cuda.cu) · [不透明度采样](src/acceleration/shadow_fp32.cuh)
+CPU 将起点、方向、快门时间和到光源的距离区间一次交给 GPU。一个 CUDA 线程负责一条阴影段，一次遍历最多收集最近的 8 层，按距离累乘 `T *= 1 - alpha`。遇到完全遮挡就返回 0，穿过 8 层后仍有剩余区间则继续遍历。CPU 每段只接收一个 FP32 表面透射率，再乘上介质透射率并累加该光源的贡献。在 C2 版本中，`--backend=gpu` 走这条混合路径，沿用 C1 的补队列阈值。当前 CLI 走下文的 C3 路径。[阴影遍历](src/accel/traversal.cu) · [不透明度采样](src/accel/traversal.cuh)
 
 在 RTX 5090 上回放高山湖的 76,319 条阴影段，与 C1 相比，最大表面透射率差约为 8.96 × 10⁻⁸。固定阈值 24,576，增强版（384 × 256、32 spp、SAH、MIS、8 个 CPU 线程）三次运行的渲染中位数从 34.64 秒降至 28.97 秒，启动到出图从 51.66 秒降至 45.74 秒。两版输出的 8 位 RGB 图逐像素一致。
 
 ### C3：路径状态常驻显存的 wavefront 渲染
 
-每次最多追踪 32,768 个样本路径，沿用 16 × 16 图块取样顺序和 `--gpu-refill-threshold`。GPU 根据主射线的最近命中处理雾、表面和天空，再依次生成各光源的阴影段。每组最多处理四个光源，每个线程为一条路径按光源顺序结算贡献。轮盘赌和透明穿过也在 GPU 上执行。色散使用同一相机样本和初始随机序列追踪三个波段。每条路径持有自己的随机数状态，完成的样本按固定顺序累加。[设备场景](src/render/device_scene.cu) · [渲染循环](src/render/wavefront_cuda.cu)
+每次最多追踪 32,768 个样本路径，沿用 16 × 16 图块取样顺序和 `--gpu-refill-threshold`。GPU 根据主射线的最近命中处理雾、表面和天空，再依次生成各光源的阴影段。每组最多处理四个光源，每个线程为一条路径按光源顺序结算贡献。轮盘赌和透明穿过也在 GPU 上执行。色散使用同一相机样本和初始随机序列追踪三个波段。每条路径持有自己的随机数状态，完成的样本按固定顺序累加。[设备场景](src/gpu/device_scene.cu) · [渲染循环](src/gpu/renderer.cu)
 
 CPU 每轮读回三个 32 位队列统计值，最后一次下载线性 RGB，再由原有 Film 完成色调映射和写盘。`render_seconds` 包含队列分配及最终图像读回；`gpu_prepare_seconds` 记录静态场景上传。`main_queries` 是实际主射线数，`shadow_slots` 包含本批按光源预留的空槽。单独在 Linux 命令前设置 `ACG_CUDA_PROFILE=1` 可输出各 CUDA 阶段的累计毫秒数。正式速度对照使用未开启阶段计时的进程。
 

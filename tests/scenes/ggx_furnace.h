@@ -1,5 +1,5 @@
 #pragma once
-#include "render_scene.h"
+#include "cpu/render.h"
 #include <iostream>
 #include <stdexcept>
 

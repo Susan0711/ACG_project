@@ -6,7 +6,7 @@
 // Width is the pixel footprint diameter perpendicular to the ray, in world units.
 struct RayCone {
     double width=0, spread=0;
-    RayCone advanced(Vec3 displacement) const {
+    ACG_HD RayCone advanced(Vec3 displacement) const {
         return {spread > 0 ? width + spread * std::sqrt(displacement.dot(displacement)) : width, spread};
     }
 };
@@ -15,7 +15,7 @@ struct Ray {
     Vec3 origin, direction;
     double time=0;
     RayCone cone{};
-    Vec3 at(double t) const { return origin + direction*t; }
+    ACG_HD Vec3 at(double t) const { return origin + direction*t; }
 };
 
 struct HitRecord {
@@ -32,7 +32,7 @@ struct HitRecord {
     static constexpr std::size_t no_object = std::numeric_limits<std::size_t>::max();
     std::size_t object_index = no_object;
     double albedo_lod = 0;
-    void set(const Ray& ray, double parameter, Vec3 outward, int material) {
+    ACG_HD void set(const Ray& ray, double parameter, Vec3 outward, int material) {
         object_index = no_object;
         albedo_lod = 0;
         time = ray.time;

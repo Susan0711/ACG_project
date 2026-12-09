@@ -1,4 +1,4 @@
-#include "io/assets.h"
+#include "scene/assets.h"
 #include "factories.h"
 World make_effect_scene(const std::string& name,const std::string& root) {
     World w;

@@ -1,0 +1,258 @@
+Forest Creek Cabin | Track 1 公告、课件与源码索引
+针对 2026-11-20 的本地 Basic 工作树（上游基点 e79fb5a）。源码路径相对本文件所在的 project 目录。
+
+从哪一段开始读
+  A  想核对公告：按中文译本原顺序，A01–A11 每项都有代码、课件定位与验证入口。
+  B  想弄懂一张图：从 B01 顺读到 B09。全程追踪 assets/rock.obj 的第一张面。
+  C  想自己验证：运行 C 的 PowerShell 命令，打开生成的图，检查指定像素。
+  D  想知道主图为什么像模型：对照四个像素的真实光路，再看同机位的采样实验。
+
+资料坐标
+  中文公告  D:/Downloads/ACG_Track1_中文译本.pdf，第 1 页（全文为 §5.1）。
+  英文公告  D:/Downloads/ACG_Project_Announcement.pdf，第 3 页 §5.1；组队及交付规则见第 1–2 页。
+  L6  ../ACG_l6_shading.pdf             130 页，Shading
+  L7  ../ACG_l7_raytracing_I.pdf         137 页，Ray Tracing I
+  L8  ../ACG_l8_raytracing_II.pdf         81 页，Ray Tracing II
+  L9  ../ACG_l9_learning+rendering.pdf   134 页，Advanced Rendering Topics
+  p. 按原课件 PDF 阅读器从 1 起算，包含封面。每处注明是直接对应、相关背景，还是课件仅提及。
+  源文件后的数字是本地源码行号。图文计算示例另见 docs/从三角面到像素.pdf。
+
+核对结果
+  中英两份 §5.1 的 11 个大项、必做子项及选做分值相符。“结合俄罗斯轮盘赌的重要性采样”
+  在两个版本中都以红色标出；同一句后半的 MIS 是 2 分选做。中文版仅翻译了方向一的要求。
+  本地红项均有实现和验证证据，本轮 Windows MinGW Release 复跑 CTest 8/8。整洁美观另列 1 分；
+  另外已有 HDR 和 MIS 两个选做实现。分值是公告规则，课程验收、选做归属与个人报告是另行确认的事项。
+
+A  公告逐项查阅
+────────────────────────────────────────────────────────────────────────
+
+A01  基础算法 · 路径追踪、漫反射和镜面反射〔必做，已实现〕
+  代码  src/render/integrator.cpp:32 integrate 维护 result 和 throughput，逐次求交与散射。
+        src/shading/material.cpp:11 evaluate_bsdf 求漫反射值；:24 sample_bsdf 选反弹方向与权重。
+        src/render/render.cpp:15 render 在每个像素内重复这套计算并求均值。
+  课件  L7 p.12–16 先看从眼睛发射射线、求最近交点与阴影。L8 p.9–11 是渲染方程；
+        p.42–47 将递归的间接光改写成每次只继续一个随机方向，p.47 的按像素伪代码最接近 render。
+        L9 p.10 与 p.14–15 分别看 Lambert 材质和理想镜面。L6 p.16–21 讲局部 Blinn-Phong
+        高光；本项目的镜子会真正发出反射射线去查询后方环境。
+  验证  tests/scenes/cornell.cpp，tests/tracer_tests.cpp，docs/images/basic-materials.png。
+
+A02  场景创建 · 自定义场景和来源〔必做，已实现〕；整洁、美观〔选做 1 分，需评价〕
+  代码  tests/scenes/catalog.cpp:33 create_scene 查表调用工厂。tests/scenes/forest.cpp:61 将 rock.obj
+        放入早期森林。tests/scenes/forest_v05.cpp:47 make_forest_v05 生成当前主图的河岸、树、石与屋，
+        并设置材质表、镜头和灯。src/render/world.h 汇集 Scene、materials、lights、camera。
+        assets/ 与 docs/ASSET_SOURCES.md 可核对原创资产及来源。
+  课件  L9 p.65 的 Rendering 图直接列出几何、材质、灯光与相机，是 World 的对照图。L9 p.61–64
+        讲程序化外观，帮助理解“可以用函数定义变化”。具体森林构图、OBJ 语法与美感评分由项目和公告给出。
+  验证  docs/images/basic-forest.png 是当前主图。早期含 OBJ 的对照图在 docs/images/rock-forest-example.png。
+
+A03  加速结构 · CPU BVH〔必做，已实现〕；SAH 或其他高级算法〔2 分，当前为中位数分割〕
+  代码  src/geometry/bvh.cpp 的 split_median、AABB::intersect、BVH::build（:41）、BVH::intersect
+        （:69）。构建时沿包围盒最长轴按图元中心排序、取中位；查询时跳过未命中包围盒的整棵子树。
+        src/render/render_scene.cpp:14 选择 BVH 或线性扫描。SAH 的扩展位置是选择如何分割图元的这一步。
+  课件  L7 p.44–51 看 AABB 和 slab 相交；p.89–94 看树如何构建，p.94 直接写出最长轴和中位数；
+        p.95–99 看节点、遍历及物体划分。四讲中未定位到 SAH 代价函数的推导。
+  验证  tests/geometry_tests.cpp；--accel linear 与 --accel bvh 可以对同一场景输出逐像素比较。
+
+A04  材质 · 透射材质〔必做，已实现〕；高级表面模型〔选做〕
+  代码  src/shading/material.h 定义 diffuse / mirror / glass / emissive。src/shading/material.cpp
+        的 fresnel 和 sample_bsdf 按内外侧折射率算 Fresnel，抽样反射或 Snell 折射，并处理全反射。
+        src/core/ray.h 的 front_face 决定从哪侧入射。cornell 中的玻璃球最容易看出背景折射。
+  课件  L9 p.14–22，从理想反射、折射、Snell 定律读到介质 Fresnel 曲线和公式。
+  选做  Principled BSDF（2 分）与多层材质（2 分）均无对应实现；若要增加这两项，需扩展材质表示、
+        求值、方向抽样及其概率。L9 p.23–26 是微表面理论背景，尚不足以充当这两种模型的完整算法。
+        毛皮/头发/皮肤（该条 2 分）也未实现。头发可定位 L9 p.46–52 的 Kajiya-Kay、Marschner；
+        皮肤的次表面现象可参考 L9 p.53–56，表面玻璃的 Fresnel 分支解决的是另一种传输。
+  验证  tests/tracer_tests.cpp 比较反射、折射方向与全反射；效果见 docs/images/basic-materials.png。
+
+A05  纹理 · 原创颜色纹理及正确映射〔必做，已实现〕；功能贴图与自适应 mipmap〔选做〕
+  代码  tools/generate_assets.py、tools/generate_wood_v05.py 生成木纹。src/io/assets.cpp 的
+        Texture::load 将颜色纹理从 sRGB 解码为线性值。Triangle::intersect 用重心权重插值 UV；
+        src/shading/texture.cpp:4 Texture::value 重复寻址，按最近邻取样；Material::albedo 使用结果。
+  课件  L6 p.42–44、49–53 看表面与 UV、平铺；p.55–61 看三角形插值，p.63 看颜色查表。
+        p.105–108 看凹凸、高度和法线扰动；p.78–87 是足迹、mipmap 层级选择与三线性过滤。
+  选做  功能贴图每种 1 分（合计最多 2 分）。当前有叶片 opacity_map 用于必做 Alpha 阴影；
+        法线图、高度图和通用属性贴图未见独立实现。opacity 是否另算功能贴图需课程确认。
+        自适应 mipmap（2 分）未实现；现有 Texture 图像存储和取样中没有多级金字塔和足迹选择。
+  验证  tests/scenes/texture_scene.cpp 的 CLI 场景名是 texture，展示包把对应图命名为 wood-uv。
+        tests/pipeline_tests.cpp 覆盖 UV 插值、翻转、重复寻址和颜色解码。
+
+A06  重要性采样 · 余弦采样结合俄罗斯轮盘赌〔红项，已实现〕；MIS〔2 分，已有实现〕
+  代码  src/shading/material.cpp 的 cosine_pdf / sample_bsdf 对漫反射用 cosθ/π 选方向；
+        src/render/integrator.cpp:32 在第 4 次散射后开始 RR，用存活概率补偿 throughput。
+        同文件 power_heuristic、direct_lighting、hit_weight 对光源取样和 BSDF 取样做 MIS 加权。
+  课件  L8 p.26–31 看 Monte Carlo 中的 1/pdf；p.45 看单方向抽样；p.51–53 推导存活补偿；
+        p.55–61 讲主动采灯与检查遮挡。p.64 提到选择重要性分布，p.65 提到 MIS。课件给出动机，
+        本项目的余弦分布实现和具体 MIS 权重需回到源码。默认 --mode nee，启用 MIS 用 --mode mis。
+  验证  tests/basic_tests.cpp 的四镜面算例给出理论 0.8⁴ = 0.4096，实测均值 0.40855。
+        HDR/MIS 的多种子实验和条件见 docs/V04_VALIDATION.md。
+
+A07  体渲染〔均为选做，当前没有体介质模块〕
+  课件  L9 p.41–45 解释介质内部吸收、散射与相函数；p.53–56 解释光从不同表面点进入和射出的
+        次表面散射；p.79–89 展示体透射、沿程发射和离散积分。L9 后半的 NeRF 是另一个应用场景。
+  对照  次表面散射 2 分、各通道独立的次表面散射 1 分：目前 BSDF 局限在同一表面点，没有 BSSRDF。
+        均匀介质 1 分、非均匀介质 1 分：当前 Ray 在最近表面间直线传播，没有介质密度或自由程采样。
+        体积自发光 1 分：当前发光来自表面或环境，没有沿射线段累积发射。
+        体积 Alpha 阴影 2 分：已有 shadow_transmittance 只对相交薄片累乘覆盖率。L9 p.82 的
+        Beer–Lambert 定律提供沿介质传播的对照。若扩展，涉及 src/render/integrator.cpp 的射线段
+        和 src/render/render_scene.cpp 的可见性查询，现有表面效果见 A08。
+
+A08  特殊视觉效果 · 运动模糊、景深、Alpha 阴影〔必做，均已实现〕；风格化与色散〔选做〕
+  运动模糊  src/render/camera.cpp:21 Camera::sample 在快门区间抽时间。src/geometry/geometry.h 的
+            Sphere::center_at 与 geometry.cpp:4 让移动球在该时刻求交；建树使用两端时刻的包围盒。
+            反弹与阴影保留 Ray::time。L7 p.30–32 讲射线与球；L9 p.65 提到场景几何可随动画变化。
+            这几页是基础；快门采样的具体做法见代码和 tests/effects_tests.cpp。
+  景深      同一 Camera::sample 先求针孔射线与焦平面的交点，再在透镜圆盘上抽新起点并瞄准交点。
+            L7 p.12–14 建立针孔射线，L9 p.65 展示相机参数。这四讲未定位到薄透镜圆盘采样的完整推导。
+  Alpha     src/shading/material.cpp 的 Material::alpha 求覆盖率；render_scene.cpp:36 对阴影
+            每次乘 (1−α)，integrator.cpp 对相机路径随机决定穿过或着色。L7 p.15–16、L8 p.61 是
+            阴影射线的直接出处；薄片透明度的累乘规则看本项目。L9 p.74–75 的体合成属于不同问题。
+  选做      卡通风格（2 分）与色散（2 分）未实现。前者需要具体风格化着色规则；
+            后者需让折射率依赖波长，当前玻璃只有一个 ior。L9 p.16–22 是折射背景；
+            四讲中没有定位到这两项的完整算法。
+  验证      tests/scenes/effect_scenes.cpp 创建 dof、motion、alpha-half、alpha-double、alpha-pattern。
+            对照图在 docs/images/basic-effects.png、docs/images/basic-materials.png。
+
+A09  光照 · 点光源、面光源〔必做，已实现〕；HDR 环境光〔2 分，已有实现〕
+  代码  src/shading/lights.cpp:12 点光返回强度 / 距离²；:19 在矩形灯上取样并换成立体角密度；
+        src/render/world.cpp:3 World::add_area 把同一盏灯登记为光源及两片发光三角形。
+        src/render/integrator.cpp 的 direct_lighting 用 BSDF、夹角、光照、可见性和采样概率求贡献。
+  课件  L6 p.10–15 看 Lambert 余弦和平方反比，L7 p.108–117 看强度、立体角与辐照度；
+        L8 p.55–61 给出面积取样、几何项与连接到灯的可见性。
+  HDR   src/shading/environment.cpp 的 load / prepare / evaluate / sample / pdf 使用 PFM，经纬映射
+        按亮度和球面像元立体角构建分布；src/shading/lights.cpp 的 escape 查询该方向的天空。
+        L6 p.98–103 的环境探针、球面图与立方体图解释方向映射；具体 PFM 格式和重要性采样看实现。
+        assets/studio-hdr.pfm、tests/environment_tests.cpp、docs/V04_VALIDATION.md 是实例、测试和实验。
+        forest-v05 的 Basic 主图使用常量背景，启用 HDR 另传 --environment studio-hdr.pfm。
+
+A10  抗锯齿 · 像素内随机超采样〔必做，已实现〕
+  代码  src/render/render.cpp:34–40 在像素内抖动，每条路径返回线性 RGB；除以 spp 后写 Film。
+        一个横跨前景与背景的像素由两者覆盖比例共同决定。
+  课件  L8 p.46–47 直接给出像素内取 N 个位置再平均的伪代码；L6 p.72–79 从纹理走样讨论超采样
+        与像素足迹。前者最接近项目的轮廓抗锯齿，后者有助于理解 A05 的纹理过滤。
+  验证  tests/basic_tests.cpp 的 check_subpixel_coverage 只让匀亮面覆盖半个像素。
+        理论 0.5，8,192 spp 得 0.498901。普通森林区有光照噪声，单看“图变干净”难以隔离这项功能。
+
+A11  基于仿真的内容生成〔选做，最多 2 分，当前无独立仿真实现〕
+  代码  tests/scenes/forest_v05.cpp 用公式和固定种子排布树与石头；tests/scenes/effect_scenes.cpp 用
+        预设匀速的球展示快门积分。当前场景工厂没有物理仿真求解器或读取其时序输出的环节。
+  课件  L9 p.61–65 可作程序化外观、几何与动画输入的背景；在 L6–L9 中未定位到该选项的仿真算法。
+        若有来自仿真的几何，最先承接它的是场景工厂/资产入口，之后仍由相同渲染循环成像。
+
+B  从 assets/rock.obj 的第一张面，到一张有背景、有阴影的森林图
+────────────────────────────────────────────────────────────────────────
+
+  几何准备只做一次                          对每个像素、每个样本重复
+  rock.obj → load_obj → Triangle ┐
+  工厂造屋、河、树、灯面 → Scene ├→ World → RenderScene（含 BVH）
+  材质表、光源表、相机 ──────────┘              ↓
+                                        render → Camera::sample → Ray
+                                           ┌── integrate ← 最近命中 HitRecord
+                                           │      ├─ 向灯连线，查询遮挡
+                                           │      └─ 散射到新方向，继续最近命中查询
+                                           └→ 一条路径的线性 RGB
+                                                ↓ 同一像素各样本相加 / spp
+                                           Film::pixels → PPM，可选 PFM
+
+B01  启动与选场景。输入是场景名、渲染设置及场景引用的资源。
+  src/app/path_main.cpp:75 调 create_scene("forest","assets")；tests/scenes/catalog.cpp:33 通过
+  find_scene 找到 forest 的工厂，执行 make_forest(false, root)。公开 CLI 用 --scene forest，
+  没有直接把 rock.obj 当作整幅图输入的 --obj 参数。换成 --scene forest-v05，将选另一工厂。
+  对照 A02 / L9 p.65。第一次读代码，可先到 main 的 :75、:93、:98、:103 看整体顺序。
+
+B02  读文本、查索引，构造八个面。src/io/assets.cpp:61 load_obj。
+  第一面原文是 f 1/1/1 2/2/1 5/3/1，每个角依次索引位置 / UV / 法线，正索引从 1 起算。
+  查出 A=(−1,0,0)、B=(0,0,1)、C=(0,1,0)，UV 分别为 (0,0)、(1,0)、(0.5,1)。
+  导入器检查 vn，但 Triangle 只保存几何位置和每角 UV，采用平面法线。只接受三角面；
+  支持负索引，如文件中的 f -3 -6 -2。所有面解析成功后加入 Scene::objects。材质号由工厂传入。
+  对照 A02、A05 / L6 p.23、55–61；OBJ 的斜杠格式和读文件逻辑以此处源码为准。
+
+B03  从模型坐标放进世界。tests/scenes/forest.cpp:56–61 的循环导入同一石模型八次。
+  第 0 块按轴缩放 (0.35,0.40,0.30)，绕 Y 轴转 0，再平移 (−3.5,0.1,0.05)。
+  实际变换发生在 load_obj 读 v 时，使用 src/io/assets.cpp:53 Transform::point。
+  第一面最终三顶点为 (−3.85,0.10,0.05)、(−3.50,0.10,0.35)、(−3.50,0.50,0.05)。
+  工厂传入 material_id=4，该材质为常量漫反射率 (0.28,0.31,0.30)。石头有 UV，但无贴图。
+  同一工厂还加入河岸、溪水、木屋、树、点灯等，并确定相机位置 (6,4.2,8) 和目标 (0,1,−1)。
+  至此“摄影棚”齐全。这次旧森林总计 1,523 个三角形，石头只是其中八份 × 八面。
+
+B04  建索引。src/app/path_main.cpp:93 将 World 移入 RenderScene；render_scene.cpp:6 调 BVH::build。
+  AABB 包住每个三角面或球，再层层合并。当一条射线根本不碰节点的盒子，该节点的所有面都可跳过。
+  BVH 只缩小候选集合。最终命中仍来自图元的 intersect，和不建树时扫描所有图元使用同一套判断。
+  对照 A03 / L7 p.44–51、89–97。
+
+B05  从像素发射射线。src/app/path_main.cpp:98 → src/render/render.cpp:15 → src/render/camera.cpp:21。
+  对每个像素 (x,y)，取两个随机数 ξ、η，得到屏幕位置 ((x+ξ)/宽, (y+η)/高)，左上是 (0,0)。
+  Camera::generate 用 origin、target、视场角、宽高比将这个位置转成单位方向 D；R(t)=O+tD。
+  Camera::sample 可另选镜头起点、快门时间。普通 forest 命令为针孔、静态。每个像素/样本各有种子，
+  工作线程按 16×16 区块分活，不改变某个像素采到的路径。对照 A08、A10 / L7 p.12–14、30；L8 p.47。
+
+B06  确定最前面的面。integrate → RenderScene::intersect → BVH::intersect → Triangle::intersect。
+  src/geometry/geometry.cpp:19 解 O+tD=A+b(B−A)+c(C−A)。b,c≥0 且 b+c≤1 表示点在三角形内，
+  t 还需落在给定距离区间。选最近有效 t；三角形顶点权重是 (1−b−c,b,c)，同一组权重插值 UV。
+  src/core/ray.h 的 HitRecord 保存 t、位置、面朝向、法线、UV、材质号与光源号。
+  用 320×180 旧森林像素 (94,98) 的正中心发射射线，最近命中与单独查询第 0 块石头第一面得到
+  相同 t=13.107184。世界坐标 (−3.683234,0.175270,0.136490)，UV=(0.382387,0.188174)，材质号 4。
+  对照 A03、A05 / L7 p.34–39 的 Möller–Trumbore，L6 p.61 的属性插值。
+
+B07  将“碰到了什么”变成“相机收到多少光”。src/render/integrator.cpp:32 integrate。
+  路径从 result=(0,0,0)、throughput=(1,1,1) 开始。命中普通石面后，材质决定各方向反射多少。
+  对漫反射，evaluate_bsdf 得 f=ρ/π。NEE 主动从命中点连到灯，RenderScene::visibility 查中间
+  有无遮挡，direct_lighting 累计 f × 入射光 × |n·朝灯方向| × 可见性 / 采样概率。
+  例：在黑背景中孤立同一块原尺寸石头，将强度 12 的白点光置于面重心沿法线 2 个单位处。
+  距离平方衰减给出每通道 12/4=3，正入射余弦为 1，无遮挡，中心光线得
+  3ρ/π=(0.267380,0.296028,0.286479)。换到森林，同一种石材会收到点光、天空与其他表面的光。
+  接着 sample_bsdf 取反弹方向并更新 throughput；spawn 发新 Ray，再回到 B06。镜面直接反射，
+  玻璃按 Fresnel 抽反射或折射。逃出场景查询背景，发光面正面可贡献发射光；深度上限与 RR
+  控制路径何时结束。积分器最后返回该路径的线性 RGB。对照 A01、A04、A06、A09 / L8 p.45、51–61。
+
+B08  多条路径汇成一个像素。src/render/render.cpp:34–40。
+  第 (94,98) 格的“中心射线命中哪张面”与“16 条抖动路径的颜色均值”是两次不同观测。
+  在 C 中的设置下，这一格真正的 Film::pixels[98×320+94] 为
+  (0.1071298284,0.1628449019,0.2262457255)。物体轮廓上的样本可以来自不同物体或背景；
+  一个面会出现在许多像素中，也可能只通过反射或阴影影响另一个像素。对照 A10 / L8 p.46–47。
+
+B09  把数写成整幅图。src/app/path_main.cpp:103–104 → src/render/film.cpp:9、25。
+  逐个像素、逐个通道处理：线性均值乘曝光，截断到非负值 x；做 Reinhard 映射 x/(1+x)，
+  做 sRGB 编码，然后乘 255 四舍五入。B08 最终给出 8 位 RGB (88,105,119)。
+  PPM 文本开头为 P3、宽高、255，接着从顶行开始每行一个 RGB；把全部 320×180 个像素写完，
+  就有一张完整森林图。选 --linear-output 时，PFM 按从底行到顶行写原线性浮点值，便于验算。
+  本文配套 PNG 由这一 PPM 无损转换。L8 p.65 只提示像素辐亮度与最终显示颜色有别；
+  Reinhard 曲线、sRGB 的分段常数及文件排列以 film.cpp 为准。
+
+C  在本机复现 B 的整图与一个像素
+────────────────────────────────────────────────────────────────────────
+
+  在 project 根目录打开 PowerShell，使用本机现有的 Release 构建。输出文件需使用新名字。
+  若只想看结果，先打开 docs/images/rock-forest-example.png（320×180 的早期森林，和本命令参数相同）。
+
+  $exe = ".\build-basic-final\path_tracer.exe"
+  $cfg = "--scene","forest","--resource-root","assets","--width","320"
+  $cfg += "--height","180","--spp","16","--depth","8","--seed","19"
+  $cfg += "--threads","1","--mode","nee","--exposure","1"
+  & $exe @cfg --output reading-forest.ppm --linear-output reading-forest.pfm
+  Get-Content reading-forest.ppm | Select-Object -Skip 31457 -First 1
+
+  最后一行应打印 88 105 119。像素序号从 0 算是 98×320+94=31454，文件开头还有三行。
+  可在 Debug 构建的 render.cpp 设置条件断点 x == 94 && y == 98，再进入 camera → integrate →
+  intersect。求光完成后在 film.cpp 查看这一格的原始均值。对整套基础检查则执行
+  ctest --test-dir build-basic-final --output-on-failure。新机器的构建步骤在 README-zh.md。
+
+D  同一个渲染器，为什么 v0.5 主图的观感仍然简单？
+────────────────────────────────────────────────────────────────────────
+
+  打开 docs/images/basic-forest.png（1280×720，128 spp）。forest-v05 的 Builder::rock 用三圈顶点
+  拼河边的石头；树枝、房屋和地表也直接写入 Triangle。它与 B 在 World / Scene 汇合，共用 B04–B09。
+  下面坐标按原图左上为 (0,0)。每条路径描述像素中心的探针，括号内 RGB 是实际成图的像素值。
+
+  (100,40)   相机直接看到常量天空，RGB (122,136,149)。
+  (650,310)  穿过窗洞，命中正对相机的室内矩形灯，RGB (225,201,157)。
+  (75,645)   镜面溪水反射到天空，RGB (103,123,139)。可用水面颜色乘天空，再按曝光 1.35 写图验算。
+  (325,545)  同一片溪水反射到树冠（材质 5），RGB (21,49,45)。
+
+  噪声看 L8 p.46–47 与 render.cpp；轮廓设计看 forest_v05.cpp 中的树冠、地形与岸线构造；
+  倒影清晰度看该工厂设置的 Kind::mirror，以及 material.cpp 的镜面分支。主图的树有六层重复的
+  枝扇，地面按条带变换常色，远处天空为单一颜色，水面法线起伏很小。因此加样本能减弱随机斑点，
+  画面中重复的枝扇、硬折面与大片空地仍会留下。图文版第 9 页给出了同机位 1 / 64 spp 对照。
+  玻璃、运动模糊、景深和叶片 Alpha 阴影各自有受控演示，入口见 A04 和 A08。
+
+  逐文件职责查 README-zh.md；逐项验收证据查 docs/REQUIREMENTS_STATUS.md；
+  测试环境、图像和哈希查 docs/BASIC_VALIDATION.md。

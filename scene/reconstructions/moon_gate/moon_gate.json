@@ -1,0 +1,1534 @@
+{
+  "film": {
+    "width": 1920,
+    "height": 1080
+  },
+  "camera": {
+    "position": [
+      0,
+      2,
+      6
+    ],
+    "target": [
+      0,
+      2,
+      0
+    ],
+    "fov_degrees": 43.11415857007544
+  },
+  "materials": {
+    "reveal": {
+      "type": "diffuse",
+      "texture": "assets/reveal.ppm"
+    },
+    "ochre": {
+      "type": "diffuse",
+      "texture": "assets/ochre.ppm"
+    },
+    "sage": {
+      "type": "diffuse",
+      "texture": "assets/sage.ppm"
+    },
+    "passage": {
+      "type": "diffuse",
+      "texture": "assets/passage.ppm"
+    },
+    "limestone": {
+      "type": "diffuse",
+      "texture": "assets/limestone.ppm"
+    },
+    "skirting": {
+      "type": "diffuse",
+      "texture": "assets/skirting.ppm"
+    },
+    "granite": {
+      "type": "diffuse",
+      "texture": "assets/granite.ppm"
+    },
+    "paving": {
+      "type": "diffuse",
+      "texture": "assets/paving.ppm"
+    },
+    "cinnabar": {
+      "type": "diffuse",
+      "texture": "assets/cinnabar.ppm"
+    },
+    "timber": {
+      "type": "diffuse",
+      "texture": "assets/timber.ppm"
+    },
+    "grout": {
+      "type": "diffuse",
+      "color": [
+        0.04,
+        0.038,
+        0.035
+      ]
+    },
+    "shade_cloth": {
+      "type": "diffuse",
+      "color": [
+        0.025,
+        0.023,
+        0.019
+      ],
+      "opacity": 0.9
+    },
+    "screen_wood": {
+      "type": "diffuse",
+      "color": [
+        0.012,
+        0.01,
+        0.009
+      ]
+    },
+    "sky_00": {
+      "type": "emissive",
+      "color": [
+        2.75,
+        3.05,
+        3.4
+      ]
+    },
+    "sky_01": {
+      "type": "emissive",
+      "color": [
+        2.75,
+        3.05,
+        3.4
+      ]
+    },
+    "sky_02": {
+      "type": "emissive",
+      "color": [
+        2.75,
+        3.05,
+        3.4
+      ]
+    },
+    "sky_03": {
+      "type": "emissive",
+      "color": [
+        2.75,
+        3.05,
+        3.4
+      ]
+    },
+    "sky_04": {
+      "type": "emissive",
+      "color": [
+        2.75,
+        3.05,
+        3.4
+      ]
+    },
+    "sky_05": {
+      "type": "emissive",
+      "color": [
+        2.75,
+        3.05,
+        3.4
+      ]
+    },
+    "sky_06": {
+      "type": "emissive",
+      "color": [
+        2.75,
+        3.05,
+        3.4
+      ]
+    },
+    "sky_07": {
+      "type": "emissive",
+      "color": [
+        2.75,
+        3.05,
+        3.4
+      ]
+    },
+    "sky_08": {
+      "type": "emissive",
+      "color": [
+        2.75,
+        3.05,
+        3.4
+      ]
+    },
+    "sky_09": {
+      "type": "emissive",
+      "color": [
+        2.75,
+        3.05,
+        3.4
+      ]
+    },
+    "sky_10": {
+      "type": "emissive",
+      "color": [
+        2.75,
+        3.05,
+        3.4
+      ]
+    },
+    "sky_11": {
+      "type": "emissive",
+      "color": [
+        2.743925,
+        3.0443749999999996,
+        3.3951499999999997
+      ]
+    },
+    "sky_12": {
+      "type": "emissive",
+      "color": [
+        2.6771,
+        2.9825,
+        3.3417999999999997
+      ]
+    },
+    "sky_13": {
+      "type": "emissive",
+      "color": [
+        2.610275,
+        2.920625,
+        3.28845
+      ]
+    },
+    "sky_14": {
+      "type": "emissive",
+      "color": [
+        2.54345,
+        2.8587499999999997,
+        3.2350999999999996
+      ]
+    },
+    "sky_15": {
+      "type": "emissive",
+      "color": [
+        2.476625,
+        2.796875,
+        3.18175
+      ]
+    },
+    "sky_16": {
+      "type": "emissive",
+      "color": [
+        2.4097999999999997,
+        2.735,
+        3.1284
+      ]
+    },
+    "sky_17": {
+      "type": "emissive",
+      "color": [
+        2.342975,
+        2.6731249999999998,
+        3.0750499999999996
+      ]
+    },
+    "sky_18": {
+      "type": "emissive",
+      "color": [
+        2.27615,
+        2.6112499999999996,
+        3.0217
+      ]
+    },
+    "sky_19": {
+      "type": "emissive",
+      "color": [
+        2.2093249999999998,
+        2.5493749999999995,
+        2.96835
+      ]
+    },
+    "sky_20": {
+      "type": "emissive",
+      "color": [
+        2.1425,
+        2.4875,
+        2.915
+      ]
+    },
+    "sky_21": {
+      "type": "emissive",
+      "color": [
+        2.075675,
+        2.4256249999999997,
+        2.86165
+      ]
+    },
+    "sky_22": {
+      "type": "emissive",
+      "color": [
+        2.00885,
+        2.3637499999999996,
+        2.8083
+      ]
+    },
+    "sky_23": {
+      "type": "emissive",
+      "color": [
+        1.942025,
+        2.301875,
+        2.75495
+      ]
+    },
+    "sky_24": {
+      "type": "emissive",
+      "color": [
+        1.8752,
+        2.2399999999999998,
+        2.7016
+      ]
+    },
+    "sky_25": {
+      "type": "emissive",
+      "color": [
+        1.8083749999999998,
+        2.1781249999999996,
+        2.64825
+      ]
+    },
+    "sky_26": {
+      "type": "emissive",
+      "color": [
+        1.74155,
+        2.11625,
+        2.5949
+      ]
+    },
+    "sky_27": {
+      "type": "emissive",
+      "color": [
+        1.6747249999999998,
+        2.054375,
+        2.54155
+      ]
+    },
+    "sky_28": {
+      "type": "emissive",
+      "color": [
+        1.6078999999999997,
+        1.9924999999999997,
+        2.4882
+      ]
+    },
+    "sky_29": {
+      "type": "emissive",
+      "color": [
+        1.5410749999999998,
+        1.9306249999999996,
+        2.43485
+      ]
+    },
+    "sky_30": {
+      "type": "emissive",
+      "color": [
+        1.4742499999999998,
+        1.8687499999999997,
+        2.3815
+      ]
+    },
+    "sky_31": {
+      "type": "emissive",
+      "color": [
+        1.407425,
+        1.8068749999999998,
+        2.32815
+      ]
+    },
+    "sky_32": {
+      "type": "emissive",
+      "color": [
+        1.3405999999999998,
+        1.7449999999999997,
+        2.2748
+      ]
+    },
+    "sky_33": {
+      "type": "emissive",
+      "color": [
+        1.2737749999999994,
+        1.6831249999999995,
+        2.22145
+      ]
+    },
+    "sky_34": {
+      "type": "emissive",
+      "color": [
+        1.2069499999999995,
+        1.6212499999999996,
+        2.1681
+      ]
+    },
+    "sky_35": {
+      "type": "emissive",
+      "color": [
+        1.140125,
+        1.559375,
+        2.11475
+      ]
+    },
+    "sky_36": {
+      "type": "emissive",
+      "color": [
+        1.0732999999999997,
+        1.4974999999999996,
+        2.0614
+      ]
+    },
+    "sky_37": {
+      "type": "emissive",
+      "color": [
+        1.0064749999999998,
+        1.4356249999999997,
+        2.00805
+      ]
+    },
+    "sky_38": {
+      "type": "emissive",
+      "color": [
+        0.9396499999999997,
+        1.3737499999999996,
+        1.9546999999999997
+      ]
+    },
+    "sky_39": {
+      "type": "emissive",
+      "color": [
+        0.8728249999999995,
+        1.3118749999999995,
+        1.9013499999999997
+      ]
+    },
+    "sky_40": {
+      "type": "emissive",
+      "color": [
+        0.8059999999999998,
+        1.2499999999999998,
+        1.8479999999999999
+      ]
+    },
+    "sky_41": {
+      "type": "emissive",
+      "color": [
+        0.7391749999999999,
+        1.1881249999999999,
+        1.7946499999999999
+      ]
+    },
+    "sky_42": {
+      "type": "emissive",
+      "color": [
+        0.6723499999999998,
+        1.1262499999999995,
+        1.7412999999999998
+      ]
+    },
+    "sky_43": {
+      "type": "emissive",
+      "color": [
+        0.6055249999999996,
+        1.0643749999999996,
+        1.6879499999999998
+      ]
+    },
+    "sky_44": {
+      "type": "emissive",
+      "color": [
+        0.5386999999999995,
+        1.0024999999999995,
+        1.6345999999999996
+      ]
+    },
+    "sky_45": {
+      "type": "emissive",
+      "color": [
+        0.4718749999999994,
+        0.9406249999999994,
+        1.5812499999999996
+      ]
+    },
+    "sky_46": {
+      "type": "emissive",
+      "color": [
+        0.4050499999999997,
+        0.8787499999999997,
+        1.5278999999999998
+      ]
+    },
+    "sky_47": {
+      "type": "emissive",
+      "color": [
+        0.33822499999999955,
+        0.8168749999999996,
+        1.4745499999999998
+      ]
+    },
+    "sky_48": {
+      "type": "emissive",
+      "color": [
+        0.31999999999999984,
+        0.7999999999999998,
+        1.46
+      ]
+    },
+    "sky_49": {
+      "type": "emissive",
+      "color": [
+        0.31999999999999984,
+        0.7999999999999998,
+        1.46
+      ]
+    },
+    "sky_50": {
+      "type": "emissive",
+      "color": [
+        0.31999999999999984,
+        0.7999999999999998,
+        1.46
+      ]
+    },
+    "sky_51": {
+      "type": "emissive",
+      "color": [
+        0.31999999999999984,
+        0.7999999999999998,
+        1.46
+      ]
+    },
+    "sky_52": {
+      "type": "emissive",
+      "color": [
+        0.31999999999999984,
+        0.7999999999999998,
+        1.46
+      ]
+    },
+    "sky_53": {
+      "type": "emissive",
+      "color": [
+        0.31999999999999984,
+        0.7999999999999998,
+        1.46
+      ]
+    },
+    "sky_54": {
+      "type": "emissive",
+      "color": [
+        0.31999999999999984,
+        0.7999999999999998,
+        1.46
+      ]
+    },
+    "sky_55": {
+      "type": "emissive",
+      "color": [
+        0.31999999999999984,
+        0.7999999999999998,
+        1.46
+      ]
+    },
+    "sky_56": {
+      "type": "emissive",
+      "color": [
+        0.31999999999999984,
+        0.7999999999999998,
+        1.46
+      ]
+    },
+    "sky_57": {
+      "type": "emissive",
+      "color": [
+        0.31999999999999984,
+        0.7999999999999998,
+        1.46
+      ]
+    },
+    "sky_58": {
+      "type": "emissive",
+      "color": [
+        0.31999999999999984,
+        0.7999999999999998,
+        1.46
+      ]
+    },
+    "sky_59": {
+      "type": "emissive",
+      "color": [
+        0.31999999999999984,
+        0.7999999999999998,
+        1.46
+      ]
+    },
+    "sky_60": {
+      "type": "emissive",
+      "color": [
+        0.31999999999999984,
+        0.7999999999999998,
+        1.46
+      ]
+    },
+    "sky_61": {
+      "type": "emissive",
+      "color": [
+        0.31999999999999984,
+        0.7999999999999998,
+        1.46
+      ]
+    },
+    "sky_62": {
+      "type": "emissive",
+      "color": [
+        0.31999999999999984,
+        0.7999999999999998,
+        1.46
+      ]
+    },
+    "sky_63": {
+      "type": "emissive",
+      "color": [
+        0.31999999999999984,
+        0.7999999999999998,
+        1.46
+      ]
+    }
+  },
+  "objects": [
+    {
+      "mesh": "assets/gate_faces.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "ochre"
+    },
+    {
+      "mesh": "assets/gate_reveal.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "reveal"
+    },
+    {
+      "mesh": "assets/paving_bed.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "grout"
+    },
+    {
+      "mesh": "assets/paving.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "paving"
+    },
+    {
+      "mesh": "assets/rear_plaster.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "sage"
+    },
+    {
+      "mesh": "assets/rear_skirt.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "skirting"
+    },
+    {
+      "mesh": "assets/passage_return.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "passage"
+    },
+    {
+      "mesh": "assets/passage_return_cap.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "limestone"
+    },
+    {
+      "mesh": "assets/passage_return_skirt.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "skirting"
+    },
+    {
+      "mesh": "assets/passage_wall.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "passage"
+    },
+    {
+      "mesh": "assets/passage_cap.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "limestone"
+    },
+    {
+      "mesh": "assets/passage_skirt.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "skirting"
+    },
+    {
+      "mesh": "assets/column_plinth.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "limestone"
+    },
+    {
+      "mesh": "assets/lacquer_column.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "cinnabar"
+    },
+    {
+      "mesh": "assets/bench_feet.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "granite"
+    },
+    {
+      "mesh": "assets/bench_seat.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "granite"
+    },
+    {
+      "mesh": "assets/lintel.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "timber"
+    },
+    {
+      "mesh": "assets/column_header.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "timber"
+    },
+    {
+      "mesh": "assets/cedar_rafters.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "timber"
+    },
+    {
+      "mesh": "assets/rear_crossbeam.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "timber"
+    },
+    {
+      "mesh": "assets/outer_louvres.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "screen_wood"
+    },
+    {
+      "mesh": "assets/court_louvres.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "screen_wood"
+    },
+    {
+      "mesh": "assets/west_sun_screen.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "screen_wood"
+    },
+    {
+      "mesh": "assets/forecourt_sill_screen.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "screen_wood"
+    },
+    {
+      "mesh": "assets/lane_shade.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "screen_wood"
+    },
+    {
+      "mesh": "assets/lane_scrim.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "shade_cloth"
+    },
+    {
+      "mesh": "assets/side_pier.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "screen_wood"
+    },
+    {
+      "mesh": "assets/far_canopy.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "screen_wood"
+    },
+    {
+      "mesh": "assets/gallery_shades.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "screen_wood"
+    },
+    {
+      "mesh": "assets/sky_00.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "sky_00"
+    },
+    {
+      "mesh": "assets/sky_01.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "sky_01"
+    },
+    {
+      "mesh": "assets/sky_02.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "sky_02"
+    },
+    {
+      "mesh": "assets/sky_03.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "sky_03"
+    },
+    {
+      "mesh": "assets/sky_04.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "sky_04"
+    },
+    {
+      "mesh": "assets/sky_05.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "sky_05"
+    },
+    {
+      "mesh": "assets/sky_06.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "sky_06"
+    },
+    {
+      "mesh": "assets/sky_07.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "sky_07"
+    },
+    {
+      "mesh": "assets/sky_08.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "sky_08"
+    },
+    {
+      "mesh": "assets/sky_09.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "sky_09"
+    },
+    {
+      "mesh": "assets/sky_10.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "sky_10"
+    },
+    {
+      "mesh": "assets/sky_11.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "sky_11"
+    },
+    {
+      "mesh": "assets/sky_12.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "sky_12"
+    },
+    {
+      "mesh": "assets/sky_13.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "sky_13"
+    },
+    {
+      "mesh": "assets/sky_14.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "sky_14"
+    },
+    {
+      "mesh": "assets/sky_15.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "sky_15"
+    },
+    {
+      "mesh": "assets/sky_16.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "sky_16"
+    },
+    {
+      "mesh": "assets/sky_17.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "sky_17"
+    },
+    {
+      "mesh": "assets/sky_18.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "sky_18"
+    },
+    {
+      "mesh": "assets/sky_19.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "sky_19"
+    },
+    {
+      "mesh": "assets/sky_20.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "sky_20"
+    },
+    {
+      "mesh": "assets/sky_21.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "sky_21"
+    },
+    {
+      "mesh": "assets/sky_22.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "sky_22"
+    },
+    {
+      "mesh": "assets/sky_23.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "sky_23"
+    },
+    {
+      "mesh": "assets/sky_24.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "sky_24"
+    },
+    {
+      "mesh": "assets/sky_25.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "sky_25"
+    },
+    {
+      "mesh": "assets/sky_26.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "sky_26"
+    },
+    {
+      "mesh": "assets/sky_27.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "sky_27"
+    },
+    {
+      "mesh": "assets/sky_28.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "sky_28"
+    },
+    {
+      "mesh": "assets/sky_29.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "sky_29"
+    },
+    {
+      "mesh": "assets/sky_30.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "sky_30"
+    },
+    {
+      "mesh": "assets/sky_31.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "sky_31"
+    },
+    {
+      "mesh": "assets/sky_32.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "sky_32"
+    },
+    {
+      "mesh": "assets/sky_33.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "sky_33"
+    },
+    {
+      "mesh": "assets/sky_34.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "sky_34"
+    },
+    {
+      "mesh": "assets/sky_35.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "sky_35"
+    },
+    {
+      "mesh": "assets/sky_36.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "sky_36"
+    },
+    {
+      "mesh": "assets/sky_37.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "sky_37"
+    },
+    {
+      "mesh": "assets/sky_38.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "sky_38"
+    },
+    {
+      "mesh": "assets/sky_39.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "sky_39"
+    },
+    {
+      "mesh": "assets/sky_40.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "sky_40"
+    },
+    {
+      "mesh": "assets/sky_41.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "sky_41"
+    },
+    {
+      "mesh": "assets/sky_42.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "sky_42"
+    },
+    {
+      "mesh": "assets/sky_43.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "sky_43"
+    },
+    {
+      "mesh": "assets/sky_44.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "sky_44"
+    },
+    {
+      "mesh": "assets/sky_45.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "sky_45"
+    },
+    {
+      "mesh": "assets/sky_46.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "sky_46"
+    },
+    {
+      "mesh": "assets/sky_47.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "sky_47"
+    },
+    {
+      "mesh": "assets/sky_48.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "sky_48"
+    },
+    {
+      "mesh": "assets/sky_49.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "sky_49"
+    },
+    {
+      "mesh": "assets/sky_50.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "sky_50"
+    },
+    {
+      "mesh": "assets/sky_51.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "sky_51"
+    },
+    {
+      "mesh": "assets/sky_52.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "sky_52"
+    },
+    {
+      "mesh": "assets/sky_53.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "sky_53"
+    },
+    {
+      "mesh": "assets/sky_54.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "sky_54"
+    },
+    {
+      "mesh": "assets/sky_55.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "sky_55"
+    },
+    {
+      "mesh": "assets/sky_56.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "sky_56"
+    },
+    {
+      "mesh": "assets/sky_57.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "sky_57"
+    },
+    {
+      "mesh": "assets/sky_58.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "sky_58"
+    },
+    {
+      "mesh": "assets/sky_59.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "sky_59"
+    },
+    {
+      "mesh": "assets/sky_60.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "sky_60"
+    },
+    {
+      "mesh": "assets/sky_61.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "sky_61"
+    },
+    {
+      "mesh": "assets/sky_62.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "sky_62"
+    },
+    {
+      "mesh": "assets/sky_63.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "sky_63"
+    }
+  ],
+  "lights": [
+    {
+      "type": "area",
+      "origin": [
+        201.00476255683566,
+        109.1345630974223,
+        73.70845936481962
+      ],
+      "u": [
+        -1.8167263824582198,
+        0.0,
+        4.658272775533897
+      ],
+      "v": [
+        -2.1226184564170705,
+        4.450753077021355,
+        -0.8278211980026574
+      ],
+      "radiance": [
+        939936.733900975,
+        284666.5536957238,
+        145018.8103732933
+      ]
+    },
+    {
+      "type": "point",
+      "position": [
+        -5.0,
+        6.6,
+        -9.0
+      ],
+      "intensity": [
+        525,
+        510,
+        408
+      ]
+    },
+    {
+      "type": "area",
+      "origin": [
+        -3.3,
+        1.25,
+        7.4
+      ],
+      "u": [
+        0,
+        4.4,
+        0
+      ],
+      "v": [
+        5.0,
+        0,
+        0
+      ],
+      "radiance": [
+        39,
+        38,
+        44
+      ]
+    },
+    {
+      "type": "area",
+      "origin": [
+        1.45,
+        0.45,
+        -1.05
+      ],
+      "u": [
+        0.8,
+        0,
+        0.6
+      ],
+      "v": [
+        0,
+        1.65,
+        0
+      ],
+      "radiance": [
+        245,
+        198,
+        129
+      ]
+    },
+    {
+      "type": "point",
+      "position": [
+        -1.45,
+        3.45,
+        -3.4
+      ],
+      "intensity": [
+        62,
+        66,
+        59
+      ]
+    }
+  ]
+}

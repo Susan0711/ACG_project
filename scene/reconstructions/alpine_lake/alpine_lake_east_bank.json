@@ -1,0 +1,1284 @@
+{
+  "film": {
+    "width": 1920,
+    "height": 1280
+  },
+  "camera": {
+    "position": [
+      21.0,
+      4.6,
+      -16.0
+    ],
+    "target": [
+      -19,
+      20,
+      -213
+    ],
+    "fov_degrees": 50
+  },
+  "materials": {
+    "terrain_limestone": {
+      "type": "diffuse",
+      "texture": "assets/terrain_tile_limestone.ppm",
+      "texture_filter": "mipmap"
+    },
+    "terrain_dolomite": {
+      "type": "diffuse",
+      "texture": "assets/terrain_tile_dolomite.ppm",
+      "texture_filter": "mipmap"
+    },
+    "terrain_bedded": {
+      "type": "diffuse",
+      "texture": "assets/terrain_tile_bedded.ppm",
+      "texture_filter": "mipmap"
+    },
+    "terrain_talus": {
+      "type": "diffuse",
+      "texture": "assets/terrain_tile_talus.ppm",
+      "texture_filter": "mipmap"
+    },
+    "terrain_meadow": {
+      "type": "diffuse",
+      "texture": "assets/terrain_tile_meadow.ppm",
+      "texture_filter": "mipmap"
+    },
+    "terrain_forest": {
+      "type": "diffuse",
+      "texture": "assets/terrain_tile_forest.ppm",
+      "texture_filter": "mipmap"
+    },
+    "terrain_scrub": {
+      "type": "diffuse",
+      "texture": "assets/terrain_tile_scrub.ppm",
+      "texture_filter": "mipmap"
+    },
+    "spruce_world_whorls": {
+      "type": "diffuse",
+      "texture": "assets/forest_whorls.ppm",
+      "texture_filter": "bilinear"
+    },
+    "spruce_world_trunks": {
+      "type": "diffuse",
+      "texture": "assets/forest_trunks.ppm",
+      "texture_filter": "bilinear"
+    },
+    "spruce_needle_sprays": {
+      "type": "diffuse",
+      "texture": "assets/forest_whorls.ppm",
+      "texture_filter": "bilinear",
+      "opacity_map": "assets/forest_spray_coverage.ppm"
+    },
+    "basin_limestone": {
+      "type": "diffuse",
+      "texture": "assets/basin_limestone.ppm",
+      "texture_filter": "mipmap"
+    },
+    "basin_weathered": {
+      "type": "diffuse",
+      "texture": "assets/basin_weathered.ppm",
+      "texture_filter": "mipmap"
+    },
+    "basin_talus": {
+      "type": "diffuse",
+      "texture": "assets/basin_talus.ppm",
+      "texture_filter": "mipmap"
+    },
+    "basin_meadow": {
+      "type": "diffuse",
+      "texture": "assets/basin_meadow.ppm",
+      "texture_filter": "mipmap"
+    },
+    "basin_understory": {
+      "type": "diffuse",
+      "texture": "assets/basin_understory.ppm",
+      "texture_filter": "mipmap"
+    },
+    "basin_spruce_deep": {
+      "type": "diffuse",
+      "texture": "assets/basin_shoots.ppm",
+      "texture_filter": "mipmap",
+      "opacity_map": "assets/basin_shoot_coverage.ppm"
+    },
+    "basin_spruce_green": {
+      "type": "diffuse",
+      "texture": "assets/basin_shoots.ppm",
+      "texture_filter": "mipmap",
+      "opacity_map": "assets/basin_shoot_coverage.ppm"
+    },
+    "basin_larch": {
+      "type": "diffuse",
+      "texture": "assets/basin_shoots.ppm",
+      "texture_filter": "mipmap",
+      "opacity_map": "assets/basin_shoot_coverage.ppm"
+    },
+    "basin_bark": {
+      "type": "diffuse",
+      "color": [
+        0.06,
+        0.034,
+        0.022
+      ]
+    },
+    "house_gable0": {
+      "type": "diffuse",
+      "texture": "assets/house_gable0.ppm",
+      "texture_filter": "mipmap"
+    },
+    "house_gable1": {
+      "type": "diffuse",
+      "texture": "assets/house_gable1.ppm",
+      "texture_filter": "mipmap"
+    },
+    "house_gable2": {
+      "type": "diffuse",
+      "texture": "assets/house_gable2.ppm",
+      "texture_filter": "mipmap"
+    },
+    "house_window_wall0": {
+      "type": "diffuse",
+      "texture": "assets/house_window_wall0.ppm",
+      "texture_filter": "mipmap"
+    },
+    "house_window_wall1": {
+      "type": "diffuse",
+      "texture": "assets/house_window_wall1.ppm",
+      "texture_filter": "mipmap"
+    },
+    "house_window_wall2": {
+      "type": "diffuse",
+      "texture": "assets/house_window_wall2.ppm",
+      "texture_filter": "mipmap"
+    },
+    "house_window_wall3": {
+      "type": "diffuse",
+      "texture": "assets/house_window_wall3.ppm",
+      "texture_filter": "mipmap"
+    },
+    "house_silvered_planks0": {
+      "type": "diffuse",
+      "texture": "assets/house_silvered_planks0.ppm",
+      "texture_filter": "mipmap"
+    },
+    "house_silvered_planks1": {
+      "type": "diffuse",
+      "texture": "assets/house_silvered_planks1.ppm",
+      "texture_filter": "mipmap"
+    },
+    "house_rear_siding0": {
+      "type": "diffuse",
+      "texture": "assets/house_rear_siding0.ppm",
+      "texture_filter": "mipmap"
+    },
+    "house_rear_siding1": {
+      "type": "diffuse",
+      "texture": "assets/house_rear_siding1.ppm",
+      "texture_filter": "mipmap"
+    },
+    "house_rear_siding2": {
+      "type": "diffuse",
+      "texture": "assets/house_rear_siding2.ppm",
+      "texture_filter": "mipmap"
+    },
+    "house_shingle_roof0": {
+      "type": "diffuse",
+      "texture": "assets/house_shingle_roof0.ppm",
+      "texture_filter": "mipmap"
+    },
+    "house_shingle_roof1": {
+      "type": "diffuse",
+      "texture": "assets/house_shingle_roof1.ppm",
+      "texture_filter": "mipmap"
+    },
+    "house_shingle_roof2": {
+      "type": "diffuse",
+      "texture": "assets/house_shingle_roof2.ppm",
+      "texture_filter": "mipmap"
+    },
+    "house_shingle_roof3": {
+      "type": "diffuse",
+      "texture": "assets/house_shingle_roof3.ppm",
+      "texture_filter": "mipmap"
+    },
+    "house_shingle_roof4": {
+      "type": "diffuse",
+      "texture": "assets/house_shingle_roof4.ppm",
+      "texture_filter": "mipmap"
+    },
+    "house_decks": {
+      "type": "diffuse",
+      "texture": "assets/house_decks.ppm",
+      "texture_filter": "mipmap"
+    },
+    "house_trim": {
+      "type": "diffuse",
+      "texture": "assets/house_trim.ppm",
+      "texture_filter": "mipmap"
+    },
+    "house_chimney_iron": {
+      "type": "diffuse",
+      "color": [
+        0.105,
+        0.042,
+        0.018
+      ]
+    },
+    "house_pile_grain": {
+      "type": "diffuse",
+      "texture": "assets/house_pile_grain.ppm",
+      "texture_filter": "mipmap"
+    },
+    "house_aged_timber": {
+      "type": "diffuse",
+      "texture": "assets/house_aged_timber.ppm",
+      "texture_filter": "mipmap"
+    },
+    "house_smoked_wood": {
+      "type": "diffuse",
+      "texture": "assets/house_smoked_wood.ppm",
+      "texture_filter": "mipmap"
+    },
+    "house_tarred_boarding": {
+      "type": "diffuse",
+      "texture": "assets/house_tarred_boarding.ppm",
+      "texture_filter": "mipmap"
+    },
+    "house_window_panes": {
+      "type": "principled",
+      "color": [
+        0.005,
+        0.013,
+        0.018
+      ],
+      "metallic": 0.14,
+      "roughness": 0.22
+    },
+    "house_window_frames": {
+      "type": "diffuse",
+      "texture": "assets/house_window_frames.ppm",
+      "texture_filter": "mipmap"
+    },
+    "house_rail": {
+      "type": "diffuse",
+      "color": [
+        0.0088,
+        0.021,
+        0.031
+      ]
+    },
+    "house_ochre_hulls": {
+      "type": "diffuse",
+      "color": [
+        0.029,
+        0.0082,
+        0.0044
+      ]
+    },
+    "house_walnut_hulls": {
+      "type": "diffuse",
+      "color": [
+        0.017,
+        0.007,
+        0.004
+      ]
+    },
+    "house_boat_benches": {
+      "type": "diffuse",
+      "color": [
+        0.017,
+        0.008,
+        0.004
+      ]
+    },
+    "shore_gravel": {
+      "type": "diffuse",
+      "texture": "assets/shore_gravel.ppm",
+      "texture_filter": "mipmap"
+    },
+    "shore_wet_gravel": {
+      "type": "diffuse",
+      "texture": "assets/shore_wet_gravel.ppm",
+      "texture_filter": "mipmap"
+    },
+    "shore_earth": {
+      "type": "diffuse",
+      "texture": "assets/shore_earth.ppm",
+      "texture_filter": "mipmap"
+    },
+    "shore_turf": {
+      "type": "diffuse",
+      "texture": "assets/shore_turf.ppm",
+      "texture_filter": "mipmap"
+    },
+    "shore_chapel": {
+      "type": "diffuse",
+      "texture": "assets/shore_chapel.ppm",
+      "texture_filter": "mipmap"
+    },
+    "shore_slate": {
+      "type": "diffuse",
+      "texture": "assets/shore_slate.ppm",
+      "texture_filter": "mipmap"
+    },
+    "shore_shingles_edge": {
+      "type": "diffuse",
+      "color": [
+        0.027,
+        0.034,
+        0.05
+      ]
+    },
+    "shore_plinth": {
+      "type": "diffuse",
+      "color": [
+        0.095,
+        0.09,
+        0.083
+      ]
+    },
+    "shore_window": {
+      "type": "diffuse",
+      "color": [
+        0.009,
+        0.014,
+        0.018
+      ]
+    },
+    "shore_wood": {
+      "type": "diffuse",
+      "color": [
+        0.047,
+        0.03,
+        0.022
+      ]
+    },
+    "shore_brass": {
+      "type": "diffuse",
+      "color": [
+        0.28,
+        0.19,
+        0.057
+      ]
+    },
+    "shore_rock": {
+      "type": "diffuse",
+      "color": [
+        0.072,
+        0.08,
+        0.099
+      ]
+    },
+    "shore_pale_rock": {
+      "type": "diffuse",
+      "color": [
+        0.13,
+        0.14,
+        0.155
+      ]
+    },
+    "shore_herb": {
+      "type": "diffuse",
+      "color": [
+        0.018,
+        0.047,
+        0.015
+      ]
+    },
+    "shore_blades": {
+      "type": "diffuse",
+      "color": [
+        0.035,
+        0.071,
+        0.023
+      ]
+    },
+    "lake_water": {
+      "type": "glass",
+      "ior": 1.333
+    },
+    "lake_bottom": {
+      "type": "diffuse",
+      "texture": "assets/water_gravel.ppm",
+      "texture_filter": "mipmap"
+    },
+    "shore_beach_gravel": {
+      "type": "diffuse",
+      "texture": "assets/shore_beach_gravel.ppm",
+      "texture_filter": "mipmap"
+    },
+    "shore_shingle_gray": {
+      "type": "diffuse",
+      "color": [
+        0.105,
+        0.118,
+        0.126
+      ]
+    },
+    "shore_shingle_light": {
+      "type": "diffuse",
+      "color": [
+        0.207,
+        0.206,
+        0.193
+      ]
+    },
+    "shore_bank_stone": {
+      "type": "diffuse",
+      "texture": "assets/shore_weathered_stone.ppm",
+      "texture_filter": "mipmap"
+    },
+    "shore_lichen": {
+      "type": "diffuse",
+      "color": [
+        0.041,
+        0.061,
+        0.038
+      ]
+    },
+    "shore_root_soil": {
+      "type": "diffuse",
+      "color": [
+        0.015,
+        0.018,
+        0.01
+      ]
+    },
+    "shore_grass_green": {
+      "type": "diffuse",
+      "color": [
+        0.014,
+        0.088,
+        0.018
+      ]
+    },
+    "shore_grass_tip": {
+      "type": "diffuse",
+      "color": [
+        0.047,
+        0.145,
+        0.027
+      ]
+    }
+  },
+  "objects": [
+    {
+      "mesh": "assets/terrain_massif_limestone.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "terrain_limestone"
+    },
+    {
+      "mesh": "assets/terrain_massif_dolomite.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "terrain_dolomite"
+    },
+    {
+      "mesh": "assets/terrain_massif_bedded.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "terrain_bedded"
+    },
+    {
+      "mesh": "assets/terrain_massif_talus.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "terrain_talus"
+    },
+    {
+      "mesh": "assets/terrain_massif_meadow.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "terrain_meadow"
+    },
+    {
+      "mesh": "assets/terrain_massif_forest.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "terrain_forest"
+    },
+    {
+      "mesh": "assets/terrain_massif_scrub.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "terrain_scrub"
+    },
+    {
+      "mesh": "assets/terrain_west_limestone.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "terrain_limestone"
+    },
+    {
+      "mesh": "assets/terrain_west_dolomite.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "terrain_dolomite"
+    },
+    {
+      "mesh": "assets/terrain_west_bedded.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "terrain_bedded"
+    },
+    {
+      "mesh": "assets/terrain_west_talus.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "terrain_talus"
+    },
+    {
+      "mesh": "assets/terrain_west_meadow.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "terrain_meadow"
+    },
+    {
+      "mesh": "assets/terrain_west_forest.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "terrain_forest"
+    },
+    {
+      "mesh": "assets/terrain_west_scrub.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "terrain_scrub"
+    },
+    {
+      "mesh": "assets/terrain_east_limestone.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "terrain_limestone"
+    },
+    {
+      "mesh": "assets/terrain_east_dolomite.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "terrain_dolomite"
+    },
+    {
+      "mesh": "assets/terrain_east_bedded.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "terrain_bedded"
+    },
+    {
+      "mesh": "assets/terrain_east_talus.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "terrain_talus"
+    },
+    {
+      "mesh": "assets/terrain_east_meadow.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "terrain_meadow"
+    },
+    {
+      "mesh": "assets/terrain_east_forest.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "terrain_forest"
+    },
+    {
+      "mesh": "assets/terrain_east_scrub.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "terrain_scrub"
+    },
+    {
+      "mesh": "assets/forest_world_needles.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "spruce_world_whorls"
+    },
+    {
+      "mesh": "assets/forest_world_bark.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "spruce_world_trunks"
+    },
+    {
+      "mesh": "assets/forest_world_sprays.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "spruce_needle_sprays"
+    },
+    {
+      "mesh": "assets/basin_limestone.obj",
+      "material": "basin_limestone",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/basin_weathered.obj",
+      "material": "basin_weathered",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/basin_talus.obj",
+      "material": "basin_talus",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/basin_meadow.obj",
+      "material": "basin_meadow",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/basin_understory.obj",
+      "material": "basin_understory",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/basin_spruce_deep.obj",
+      "material": "basin_spruce_deep",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/basin_spruce_green.obj",
+      "material": "basin_spruce_green",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/basin_larch.obj",
+      "material": "basin_larch",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/basin_bark.obj",
+      "material": "basin_bark",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/house_gable0.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "house_gable0"
+    },
+    {
+      "mesh": "assets/house_gable1.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "house_gable1"
+    },
+    {
+      "mesh": "assets/house_gable2.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "house_gable2"
+    },
+    {
+      "mesh": "assets/house_window_wall0.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "house_window_wall0"
+    },
+    {
+      "mesh": "assets/house_window_wall1.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "house_window_wall1"
+    },
+    {
+      "mesh": "assets/house_window_wall2.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "house_window_wall2"
+    },
+    {
+      "mesh": "assets/house_window_wall3.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "house_window_wall3"
+    },
+    {
+      "mesh": "assets/house_silvered_planks0.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "house_silvered_planks0"
+    },
+    {
+      "mesh": "assets/house_silvered_planks1.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "house_silvered_planks1"
+    },
+    {
+      "mesh": "assets/house_rear_siding0.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "house_rear_siding0"
+    },
+    {
+      "mesh": "assets/house_rear_siding1.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "house_rear_siding1"
+    },
+    {
+      "mesh": "assets/house_rear_siding2.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "house_rear_siding2"
+    },
+    {
+      "mesh": "assets/house_shingle_roof0.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "house_shingle_roof0"
+    },
+    {
+      "mesh": "assets/house_shingle_roof1.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "house_shingle_roof1"
+    },
+    {
+      "mesh": "assets/house_shingle_roof2.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "house_shingle_roof2"
+    },
+    {
+      "mesh": "assets/house_shingle_roof3.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "house_shingle_roof3"
+    },
+    {
+      "mesh": "assets/house_shingle_roof4.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "house_shingle_roof4"
+    },
+    {
+      "mesh": "assets/house_decks.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "house_decks"
+    },
+    {
+      "mesh": "assets/house_trim.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "house_trim"
+    },
+    {
+      "mesh": "assets/house_chimney_iron.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "house_chimney_iron"
+    },
+    {
+      "mesh": "assets/house_pile_grain.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "house_pile_grain"
+    },
+    {
+      "mesh": "assets/house_aged_timber.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "house_aged_timber"
+    },
+    {
+      "mesh": "assets/house_smoked_wood.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "house_smoked_wood"
+    },
+    {
+      "mesh": "assets/house_tarred_boarding.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "house_tarred_boarding"
+    },
+    {
+      "mesh": "assets/house_window_panes.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "house_window_panes"
+    },
+    {
+      "mesh": "assets/house_window_frames.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "house_window_frames"
+    },
+    {
+      "mesh": "assets/house_rail.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "house_rail"
+    },
+    {
+      "mesh": "assets/house_ochre_hulls.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "house_ochre_hulls"
+    },
+    {
+      "mesh": "assets/house_walnut_hulls.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "house_walnut_hulls"
+    },
+    {
+      "mesh": "assets/house_boat_benches.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "house_boat_benches"
+    },
+    {
+      "mesh": "assets/shore_submerged.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "lake_bottom"
+    },
+    {
+      "mesh": "assets/shore_wet_gravel.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "shore_wet_gravel"
+    },
+    {
+      "mesh": "assets/shore_gravel.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "shore_gravel"
+    },
+    {
+      "mesh": "assets/shore_earth.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "shore_earth"
+    },
+    {
+      "mesh": "assets/shore_turf.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "shore_turf"
+    },
+    {
+      "mesh": "assets/shore_beach_gravel.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "shore_beach_gravel"
+    },
+    {
+      "mesh": "assets/shore_root_soil.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "shore_root_soil"
+    },
+    {
+      "mesh": "assets/shore_shingle_light.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "shore_shingle_light"
+    },
+    {
+      "mesh": "assets/shore_shingle_gray.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "shore_shingle_gray"
+    },
+    {
+      "mesh": "assets/shore_bank_stone.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "shore_bank_stone"
+    },
+    {
+      "mesh": "assets/shore_lichen.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "shore_lichen"
+    },
+    {
+      "mesh": "assets/shore_grass_green.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "shore_grass_green"
+    },
+    {
+      "mesh": "assets/shore_herb.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "shore_herb"
+    },
+    {
+      "mesh": "assets/shore_grass_tip.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "shore_grass_tip"
+    },
+    {
+      "mesh": "assets/shore_rock.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "shore_rock"
+    },
+    {
+      "mesh": "assets/shore_pale_rock.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "shore_pale_rock"
+    },
+    {
+      "mesh": "assets/shore_blades.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "shore_blades"
+    },
+    {
+      "mesh": "assets/shore_chapel.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "shore_chapel"
+    },
+    {
+      "mesh": "assets/shore_window.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "shore_window"
+    },
+    {
+      "mesh": "assets/shore_plinth.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "shore_plinth"
+    },
+    {
+      "mesh": "assets/shore_wood.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "shore_wood"
+    },
+    {
+      "mesh": "assets/shore_slate.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "shore_slate"
+    },
+    {
+      "mesh": "assets/shore_shingles_edge.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "shore_shingles_edge"
+    },
+    {
+      "mesh": "assets/shore_brass.obj",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "shore_brass"
+    },
+    {
+      "mesh": "assets/water_surface.obj",
+      "material": "lake_water",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/water_lakebed.obj",
+      "material": "lake_bottom",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "lights": [
+    {
+      "type": "environment",
+      "map": "assets/daylight.pfm"
+    },
+    {
+      "type": "point",
+      "position": [
+        20482.59718544784,
+        10740.874133832405,
+        9491.935281061194
+      ],
+      "intensity": [
+        11290098598.838318,
+        10210176124.166828,
+        9032078879.070654
+      ]
+    }
+  ]
+}

@@ -13,7 +13,7 @@ struct HitParameters {
     double t = 0, u = 0, v = 0;
 };
 
-inline bool closest_triangle(const TriangleGeometry& g, Vec3 origin, Vec3 dir, double time,
+ACG_HD inline bool closest_triangle(const TriangleGeometry& g, Vec3 origin, Vec3 dir, double time,
                                     double lo, double hi, HitParameters& hit) {
     const Vec3 normal = g.edge1.cross(g.edge2);
     const double scale = ::sqrt(normal.dot(normal) * dir.dot(dir));
@@ -31,7 +31,7 @@ inline bool closest_triangle(const TriangleGeometry& g, Vec3 origin, Vec3 dir, d
     return true;
 }
 
-inline bool closest_sphere(const SphereGeometry& g, Vec3 origin, Vec3 dir, double time,
+ACG_HD inline bool closest_sphere(const SphereGeometry& g, Vec3 origin, Vec3 dir, double time,
                                   double lo, double hi, HitParameters& hit) {
     const Vec3 offset = origin - (g.center + g.velocity * time);
     const double a = dir.dot(dir), b = offset.dot(dir);

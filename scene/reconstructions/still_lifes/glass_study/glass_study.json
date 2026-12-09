@@ -1,0 +1,736 @@
+{
+  "film": {
+    "width": 1920,
+    "height": 1080
+  },
+  "camera": {
+    "position": [
+      0.0,
+      2.57,
+      8.2
+    ],
+    "target": [
+      0.0,
+      2.4706802502563607,
+      7.204944430038773
+    ],
+    "fov_degrees": 36.55911153718832,
+    "lens_radius": 0,
+    "focus_distance": 1
+  },
+  "materials": {
+    "powder_blue": {
+      "type": "diffuse",
+      "texture": "assets/powder_blue.ppm"
+    },
+    "ultramarine": {
+      "type": "diffuse",
+      "texture": "assets/ultramarine.ppm"
+    },
+    "ivory": {
+      "type": "diffuse",
+      "texture": "assets/ivory.ppm"
+    },
+    "vermilion": {
+      "type": "diffuse",
+      "texture": "assets/vermilion.ppm"
+    },
+    "paper_edge": {
+      "type": "diffuse",
+      "color": [
+        0.083,
+        0.072,
+        0.06
+      ]
+    },
+    "studio_wall": {
+      "type": "emissive",
+      "color": [
+        0.188,
+        0.163,
+        0.139
+      ]
+    },
+    "blue_block": {
+      "type": "diffuse",
+      "color": [
+        0.075,
+        0.115,
+        0.155
+      ]
+    },
+    "crystal": {
+      "type": "glass",
+      "ior": 1.49
+    },
+    "paper_0": {
+      "type": "emissive",
+      "color": [
+        6.195,
+        3.9899999999999998,
+        2.625
+      ]
+    },
+    "paper_1": {
+      "type": "emissive",
+      "color": [
+        6.077000000000001,
+        3.9139999999999997,
+        2.575
+      ]
+    },
+    "paper_2": {
+      "type": "emissive",
+      "color": [
+        5.9590000000000005,
+        3.8379999999999996,
+        2.525
+      ]
+    },
+    "paper_3": {
+      "type": "emissive",
+      "color": [
+        5.841,
+        3.762,
+        2.475
+      ]
+    },
+    "paper_4": {
+      "type": "emissive",
+      "color": [
+        5.723,
+        3.686,
+        2.425
+      ]
+    },
+    "paper_5": {
+      "type": "emissive",
+      "color": [
+        5.605,
+        3.61,
+        2.375
+      ]
+    },
+    "paper_6": {
+      "type": "emissive",
+      "color": [
+        5.487,
+        3.534,
+        2.3249999999999997
+      ]
+    },
+    "paper_7": {
+      "type": "emissive",
+      "color": [
+        5.369,
+        3.4579999999999997,
+        2.275
+      ]
+    },
+    "paper_8": {
+      "type": "emissive",
+      "color": [
+        5.2509999999999994,
+        3.3819999999999997,
+        2.2249999999999996
+      ]
+    },
+    "paper_9": {
+      "type": "emissive",
+      "color": [
+        5.133,
+        3.306,
+        2.175
+      ]
+    },
+    "paper_10": {
+      "type": "emissive",
+      "color": [
+        5.015000000000001,
+        3.23,
+        2.125
+      ]
+    },
+    "paper_11": {
+      "type": "emissive",
+      "color": [
+        4.897,
+        3.154,
+        2.0749999999999997
+      ]
+    },
+    "ink_0": {
+      "type": "emissive",
+      "color": [
+        6.300000000000001,
+        0.0546,
+        0.00945
+      ]
+    },
+    "ink_1": {
+      "type": "emissive",
+      "color": [
+        6.18,
+        0.053559999999999997,
+        0.009269999999999999
+      ]
+    },
+    "ink_2": {
+      "type": "emissive",
+      "color": [
+        6.0600000000000005,
+        0.05252,
+        0.009089999999999999
+      ]
+    },
+    "ink_3": {
+      "type": "emissive",
+      "color": [
+        5.9399999999999995,
+        0.05148,
+        0.00891
+      ]
+    },
+    "ink_4": {
+      "type": "emissive",
+      "color": [
+        5.82,
+        0.05044,
+        0.00873
+      ]
+    },
+    "ink_5": {
+      "type": "emissive",
+      "color": [
+        5.699999999999999,
+        0.04939999999999999,
+        0.008549999999999999
+      ]
+    },
+    "ink_6": {
+      "type": "emissive",
+      "color": [
+        5.58,
+        0.04835999999999999,
+        0.008369999999999999
+      ]
+    },
+    "ink_7": {
+      "type": "emissive",
+      "color": [
+        5.459999999999999,
+        0.047319999999999994,
+        0.00819
+      ]
+    },
+    "ink_8": {
+      "type": "emissive",
+      "color": [
+        5.34,
+        0.046279999999999995,
+        0.008009999999999998
+      ]
+    },
+    "ink_9": {
+      "type": "emissive",
+      "color": [
+        5.22,
+        0.045239999999999995,
+        0.00783
+      ]
+    },
+    "ink_10": {
+      "type": "emissive",
+      "color": [
+        5.1,
+        0.044199999999999996,
+        0.007649999999999999
+      ]
+    },
+    "ink_11": {
+      "type": "emissive",
+      "color": [
+        4.9799999999999995,
+        0.04316,
+        0.007469999999999999
+      ]
+    },
+    "warm_sweep": {
+      "type": "emissive",
+      "color": [
+        4.15,
+        2.85,
+        2.18
+      ]
+    },
+    "ultramarine_cap": {
+      "type": "diffuse",
+      "texture": "assets/ultramarine_cap.ppm"
+    },
+    "blue_caustic_receiver": {
+      "type": "diffuse",
+      "texture": "assets/blue_caustic_receiver.ppm"
+    },
+    "glass_edge": {
+      "type": "emissive",
+      "color": [
+        0.43,
+        0.53,
+        0.57
+      ]
+    },
+    "pale_edge": {
+      "type": "emissive",
+      "color": [
+        0.48,
+        0.52,
+        0.53
+      ]
+    },
+    "smoke_film": {
+      "type": "diffuse",
+      "color": [
+        0.0005,
+        0.0006,
+        0.00065
+      ],
+      "opacity": 0.18
+    },
+    "strip_light": {
+      "type": "emissive",
+      "color": [
+        61,
+        64,
+        68
+      ]
+    }
+  },
+  "objects": [
+    {
+      "mesh": "assets/striped_panel__paper_0.obj",
+      "material": "paper_0",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/striped_panel__paper_1.obj",
+      "material": "paper_1",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/striped_panel__ink_1.obj",
+      "material": "ink_1",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/striped_panel__paper_2.obj",
+      "material": "paper_2",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/striped_panel__ink_2.obj",
+      "material": "ink_2",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/striped_panel__paper_3.obj",
+      "material": "paper_3",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/striped_panel__ink_3.obj",
+      "material": "ink_3",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/striped_panel__paper_4.obj",
+      "material": "paper_4",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/striped_panel__ink_4.obj",
+      "material": "ink_4",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/striped_panel__paper_5.obj",
+      "material": "paper_5",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/striped_panel__ink_5.obj",
+      "material": "ink_5",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/striped_panel__paper_6.obj",
+      "material": "paper_6",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/striped_panel__ink_6.obj",
+      "material": "ink_6",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/striped_panel__paper_7.obj",
+      "material": "paper_7",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/striped_panel__ink_7.obj",
+      "material": "ink_7",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/striped_panel__ink_8.obj",
+      "material": "ink_8",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/striped_panel__paper_8.obj",
+      "material": "paper_8",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/striped_panel__ink_9.obj",
+      "material": "ink_9",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/striped_panel__paper_9.obj",
+      "material": "paper_9",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/striped_panel__ink_10.obj",
+      "material": "ink_10",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/striped_panel__paper_10.obj",
+      "material": "paper_10",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/striped_panel__paper_11.obj",
+      "material": "paper_11",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/panel_edge__paper_edge.obj",
+      "material": "paper_edge",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/panel_back__ivory.obj",
+      "material": "ivory",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/cyclorama__studio_wall.obj",
+      "material": "studio_wall",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/left_sweep__warm_sweep.obj",
+      "material": "warm_sweep",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/cobalt_cylinder__ultramarine.obj",
+      "material": "ultramarine",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/cobalt_top__ultramarine_cap.obj",
+      "material": "ultramarine_cap",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/pastel_block__blue_block.obj",
+      "material": "blue_block",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/studio_floor__powder_blue.obj",
+      "material": "powder_blue",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/studio_floor__blue_caustic_receiver.obj",
+      "material": "blue_caustic_receiver",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/fused_edge__glass_edge.obj",
+      "material": "glass_edge",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/polished_lip__pale_edge.obj",
+      "material": "pale_edge",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/optical_shell__crystal.obj",
+      "material": "crystal",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/air_cavity__crystal.obj",
+      "material": "crystal",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/neutral_inner_coating__smoke_film.obj",
+      "material": "smoke_film",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/vertical_stripbox__strip_light.obj",
+      "material": "strip_light",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "lights": [
+    {
+      "type": "point",
+      "position": [
+        -8.3,
+        7.3,
+        -3.5
+      ],
+      "intensity": [
+        1710.0,
+        1800.0,
+        2085.0
+      ]
+    },
+    {
+      "type": "point",
+      "position": [
+        -7.65,
+        7.0,
+        -3.2
+      ],
+      "intensity": [
+        1368.0,
+        1440.0,
+        1668.0
+      ]
+    },
+    {
+      "type": "point",
+      "position": [
+        -8.85,
+        7.6,
+        -3.85
+      ],
+      "intensity": [
+        1254.0,
+        1320.0,
+        1529.0
+      ]
+    },
+    {
+      "type": "point",
+      "position": [
+        -8.1,
+        8.05,
+        -3.2
+      ],
+      "intensity": [
+        1368.0,
+        1440.0,
+        1668.0
+      ]
+    },
+    {
+      "type": "point",
+      "position": [
+        -4.0,
+        5.3,
+        5.7
+      ],
+      "intensity": [
+        960,
+        1080,
+        1340
+      ]
+    },
+    {
+      "type": "point",
+      "position": [
+        4.5,
+        4.7,
+        4.6
+      ],
+      "intensity": [
+        155,
+        187,
+        240
+      ]
+    },
+    {
+      "type": "point",
+      "position": [
+        5.3,
+        4.5,
+        -5.0
+      ],
+      "intensity": [
+        390,
+        427,
+        500
+      ]
+    }
+  ]
+}

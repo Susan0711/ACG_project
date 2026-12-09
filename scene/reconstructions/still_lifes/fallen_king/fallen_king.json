@@ -1,0 +1,2429 @@
+{
+  "film": {
+    "width": 1920,
+    "height": 1080
+  },
+  "camera": {
+    "position": [
+      0.0,
+      2.25,
+      8.0
+    ],
+    "target": [
+      0.0,
+      2.1246667664356957,
+      7.0078852986855225
+    ],
+    "fov_degrees": 37.004658335220235,
+    "lens_radius": 0.078,
+    "focus_distance": 7.48
+  },
+  "materials": {
+    "maple": {
+      "type": "diffuse",
+      "texture": "assets/maple.ppm"
+    },
+    "walnut": {
+      "type": "diffuse",
+      "texture": "assets/walnut.ppm"
+    },
+    "ebony": {
+      "type": "diffuse",
+      "texture": "assets/ebony.ppm"
+    },
+    "oxblood": {
+      "type": "diffuse",
+      "texture": "assets/oxblood.ppm"
+    },
+    "ivory": {
+      "type": "diffuse",
+      "color": [
+        0.039,
+        0.03,
+        0.02
+      ]
+    },
+    "iron": {
+      "type": "diffuse",
+      "color": [
+        0.0029,
+        0.0018,
+        0.0011
+      ]
+    },
+    "brass": {
+      "type": "diffuse",
+      "color": [
+        0.03,
+        0.0172,
+        0.0068
+      ]
+    },
+    "stage": {
+      "type": "diffuse",
+      "color": [
+        0.00235,
+        0.0013,
+        0.00078
+      ]
+    },
+    "dark_back": {
+      "type": "diffuse",
+      "color": [
+        0.00037,
+        0.00021,
+        0.00013
+      ]
+    },
+    "lacquer": {
+      "type": "mirror",
+      "color": [
+        0.068,
+        0.061,
+        0.056
+      ],
+      "opacity": 0.51
+    },
+    "board_polish": {
+      "type": "mirror",
+      "color": [
+        0.2,
+        0.18,
+        0.17
+      ],
+      "opacity": 0.12
+    },
+    "clock_dial": {
+      "type": "diffuse",
+      "texture": "assets/clock_dial.ppm"
+    },
+    "gold_softbox_00": {
+      "type": "emissive",
+      "color": [
+        113.8401631770534,
+        56.9200815885267,
+        18.9733605295089
+      ]
+    },
+    "gold_softbox_01": {
+      "type": "emissive",
+      "color": [
+        112.56950998468669,
+        56.284754992343345,
+        18.76158499744778
+      ]
+    },
+    "gold_softbox_02": {
+      "type": "emissive",
+      "color": [
+        110.07059336111614,
+        55.03529668055807,
+        18.345098893519356
+      ]
+    },
+    "gold_softbox_03": {
+      "type": "emissive",
+      "color": [
+        106.42584466455065,
+        53.212922332275326,
+        17.73764077742511
+      ]
+    },
+    "gold_softbox_04": {
+      "type": "emissive",
+      "color": [
+        101.75322195337709,
+        50.876610976688546,
+        16.95887032556285
+      ]
+    },
+    "gold_softbox_05": {
+      "type": "emissive",
+      "color": [
+        96.19987326231406,
+        48.09993663115703,
+        16.033312210385674
+      ]
+    },
+    "gold_softbox_06": {
+      "type": "emissive",
+      "color": [
+        89.93445268205821,
+        44.967226341029104,
+        14.989075447009702
+      ]
+    },
+    "gold_softbox_07": {
+      "type": "emissive",
+      "color": [
+        83.13864807642358,
+        41.56932403821179,
+        13.856441346070596
+      ]
+    },
+    "gold_softbox_08": {
+      "type": "emissive",
+      "color": [
+        75.99851149610342,
+        37.99925574805171,
+        12.666418582683903
+      ]
+    },
+    "gold_softbox_09": {
+      "type": "emissive",
+      "color": [
+        68.69616301466762,
+        34.34808150733381,
+        11.449360502444602
+      ]
+    },
+    "gold_softbox_10": {
+      "type": "emissive",
+      "color": [
+        61.402370898795624,
+        30.701185449397812,
+        10.233728483132603
+      ]
+    },
+    "gold_softbox_11": {
+      "type": "emissive",
+      "color": [
+        54.27040553756782,
+        27.13520276878391,
+        9.045067589594638
+      ]
+    },
+    "gold_softbox_12": {
+      "type": "emissive",
+      "color": [
+        47.43143445661416,
+        23.71571722830708,
+        7.905239076102361
+      ]
+    },
+    "gold_softbox_13": {
+      "type": "emissive",
+      "color": [
+        40.99158557408623,
+        20.495792787043115,
+        6.831930929014372
+      ]
+    },
+    "gold_softbox_14": {
+      "type": "emissive",
+      "color": [
+        35.03066982866703,
+        17.515334914333515,
+        5.838444971444505
+      ]
+    },
+    "gold_softbox_15": {
+      "type": "emissive",
+      "color": [
+        29.60243470988816,
+        14.80121735494408,
+        4.933739118314693
+      ]
+    },
+    "gold_softbox_16": {
+      "type": "emissive",
+      "color": [
+        24.736126216259112,
+        12.368063108129556,
+        4.122687702709852
+      ]
+    },
+    "gold_softbox_17": {
+      "type": "emissive",
+      "color": [
+        20.439073742713525,
+        10.219536871356762,
+        3.406512290452254
+      ]
+    },
+    "gold_softbox_18": {
+      "type": "emissive",
+      "color": [
+        16.699981841185632,
+        8.349990920592816,
+        2.783330306864272
+      ]
+    },
+    "gold_softbox_19": {
+      "type": "emissive",
+      "color": [
+        13.492612668712699,
+        6.746306334356349,
+        2.248768778118783
+      ]
+    },
+    "gold_softbox_20": {
+      "type": "emissive",
+      "color": [
+        10.779568426448266,
+        5.389784213224133,
+        1.7965947377413776
+      ]
+    },
+    "gold_softbox_21": {
+      "type": "emissive",
+      "color": [
+        8.51592759115819,
+        4.257963795579095,
+        1.4193212651930318
+      ]
+    },
+    "gold_softbox_22": {
+      "type": "emissive",
+      "color": [
+        6.652544870817781,
+        3.3262724354088906,
+        1.1087574784696304
+      ]
+    },
+    "gold_softbox_23": {
+      "type": "emissive",
+      "color": [
+        5.138885378383128,
+        2.569442689191564,
+        0.8564808963971879
+      ]
+    },
+    "gold_softbox_24": {
+      "type": "emissive",
+      "color": [
+        3.9253222445809857,
+        1.9626611222904928,
+        0.654220374096831
+      ]
+    },
+    "gold_softbox_25": {
+      "type": "emissive",
+      "color": [
+        2.9648789446252017,
+        1.4824394723126009,
+        0.494146490770867
+      ]
+    },
+    "gold_softbox_26": {
+      "type": "emissive",
+      "color": [
+        2.2144398204992166,
+        1.1072199102496083,
+        0.3690733034165361
+      ]
+    },
+    "gold_softbox_27": {
+      "type": "emissive",
+      "color": [
+        1.635483115702891,
+        0.8177415578514455,
+        0.27258051928381516
+      ]
+    },
+    "cool_softbox_00": {
+      "type": "emissive",
+      "color": [
+        14.978968839085972,
+        15.977566761691705,
+        17.97476260690317
+      ]
+    },
+    "cool_softbox_01": {
+      "type": "emissive",
+      "color": [
+        14.811777629564038,
+        15.799229471534973,
+        17.774133155476846
+      ]
+    },
+    "cool_softbox_02": {
+      "type": "emissive",
+      "color": [
+        14.482972810673175,
+        15.44850433138472,
+        17.37956737280781
+      ]
+    },
+    "cool_softbox_03": {
+      "type": "emissive",
+      "color": [
+        14.003400613756664,
+        14.936960654673776,
+        16.804080736508
+      ]
+    },
+    "cool_softbox_04": {
+      "type": "emissive",
+      "color": [
+        13.388581835970669,
+        14.281153958368714,
+        16.066298203164802
+      ]
+    },
+    "cool_softbox_05": {
+      "type": "emissive",
+      "color": [
+        12.657878060830797,
+        13.501736598219516,
+        15.189453672996954
+      ]
+    },
+    "cool_softbox_06": {
+      "type": "emissive",
+      "color": [
+        11.83348061606029,
+        12.622379323797643,
+        14.200176739272349
+      ]
+    },
+    "cool_softbox_07": {
+      "type": "emissive",
+      "color": [
+        10.939295799529418,
+        11.668582186164713,
+        13.127154959435302
+      ]
+    },
+    "cool_softbox_08": {
+      "type": "emissive",
+      "color": [
+        9.999804144224134,
+        10.666457753839076,
+        11.99976497306896
+      ]
+    },
+    "cool_softbox_09": {
+      "type": "emissive",
+      "color": [
+        9.038968817719423,
+        9.641566738900718,
+        10.846762581263308
+      ]
+    },
+    "cool_softbox_10": {
+      "type": "emissive",
+      "color": [
+        8.079259328788897,
+        8.617876617374824,
+        9.695111194546676
+      ]
+    },
+    "cool_softbox_11": {
+      "type": "emissive",
+      "color": [
+        7.140842833890503,
+        7.616899022816536,
+        8.569011400668604
+      ]
+    },
+    "cool_softbox_12": {
+      "type": "emissive",
+      "color": [
+        6.240978217975548,
+        6.657043432507251,
+        7.489173861570658
+      ]
+    },
+    "cool_softbox_13": {
+      "type": "emissive",
+      "color": [
+        5.39362968080082,
+        5.753204992854208,
+        6.472355616960984
+      ]
+    },
+    "cool_softbox_14": {
+      "type": "emissive",
+      "color": [
+        4.609298661666715,
+        4.916585239111162,
+        5.531158394000058
+      ]
+    },
+    "cool_softbox_15": {
+      "type": "emissive",
+      "color": [
+        3.8950571986694946,
+        4.1547276785807945,
+        4.674068638403394
+      ]
+    },
+    "cool_softbox_16": {
+      "type": "emissive",
+      "color": [
+        3.2547534495077777,
+        3.4717370128082963,
+        3.9057041394093335
+      ]
+    },
+    "cool_softbox_17": {
+      "type": "emissive",
+      "color": [
+        2.6893518082517796,
+        2.8686419288018983,
+        3.2272221699021357
+      ]
+    },
+    "cool_softbox_18": {
+      "type": "emissive",
+      "color": [
+        2.1973660317349517,
+        2.343857100517282,
+        2.6368392380819423
+      ]
+    },
+    "cool_softbox_19": {
+      "type": "emissive",
+      "color": [
+        1.7753437721990393,
+        1.8937000236789752,
+        2.130412526638847
+      ]
+    },
+    "cool_softbox_20": {
+      "type": "emissive",
+      "color": [
+        1.4183642666379297,
+        1.5129218844137917,
+        1.7020371199655158
+      ]
+    },
+    "cool_softbox_21": {
+      "type": "emissive",
+      "color": [
+        1.1205167883102882,
+        1.1952179075309741,
+        1.344620145972346
+      ]
+    },
+    "cool_softbox_22": {
+      "type": "emissive",
+      "color": [
+        0.8753348514233923,
+        0.9336905081849518,
+        1.0504018217080708
+      ]
+    },
+    "cool_softbox_23": {
+      "type": "emissive",
+      "color": [
+        0.676169128734622,
+        0.7212470706502635,
+        0.8114029544815464
+      ]
+    },
+    "cool_softbox_24": {
+      "type": "emissive",
+      "color": [
+        0.5164897690238139,
+        0.5509224202920682,
+        0.6197877228285766
+      ]
+    },
+    "cool_softbox_25": {
+      "type": "emissive",
+      "color": [
+        0.39011565060857917,
+        0.4161233606491511,
+        0.468138780730295
+      ]
+    },
+    "cool_softbox_26": {
+      "type": "emissive",
+      "color": [
+        0.29137366059200215,
+        0.31079857129813565,
+        0.3496483927104026
+      ]
+    },
+    "cool_softbox_27": {
+      "type": "emissive",
+      "color": [
+        0.21519514680301197,
+        0.22954148992321277,
+        0.2582341761636144
+      ]
+    },
+    "hair_light_00": {
+      "type": "emissive",
+      "color": [
+        9.985979226057315,
+        7.988783380845852,
+        5.991587535634389
+      ]
+    },
+    "hair_light_01": {
+      "type": "emissive",
+      "color": [
+        9.874518419709359,
+        7.899614735767487,
+        5.924711051825615
+      ]
+    },
+    "hair_light_02": {
+      "type": "emissive",
+      "color": [
+        9.65531520711545,
+        7.72425216569236,
+        5.79318912426927
+      ]
+    },
+    "hair_light_03": {
+      "type": "emissive",
+      "color": [
+        9.33560040917111,
+        7.468480327336888,
+        5.601360245502666
+      ]
+    },
+    "hair_light_04": {
+      "type": "emissive",
+      "color": [
+        8.925721223980446,
+        7.140576979184357,
+        5.355432734388268
+      ]
+    },
+    "hair_light_05": {
+      "type": "emissive",
+      "color": [
+        8.438585373887197,
+        6.750868299109758,
+        5.0631512243323185
+      ]
+    },
+    "hair_light_06": {
+      "type": "emissive",
+      "color": [
+        7.888987077373527,
+        6.311189661898822,
+        4.733392246424116
+      ]
+    },
+    "hair_light_07": {
+      "type": "emissive",
+      "color": [
+        7.2928638663529455,
+        5.834291093082356,
+        4.375718319811767
+      ]
+    },
+    "hair_light_08": {
+      "type": "emissive",
+      "color": [
+        6.666536096149422,
+        5.333228876919538,
+        3.9999216576896535
+      ]
+    },
+    "hair_light_09": {
+      "type": "emissive",
+      "color": [
+        6.025979211812949,
+        4.820783369450359,
+        3.615587527087769
+      ]
+    },
+    "hair_light_10": {
+      "type": "emissive",
+      "color": [
+        5.386172885859265,
+        4.308938308687412,
+        3.231703731515559
+      ]
+    },
+    "hair_light_11": {
+      "type": "emissive",
+      "color": [
+        4.760561889260336,
+        3.808449511408268,
+        2.856337133556201
+      ]
+    },
+    "hair_light_12": {
+      "type": "emissive",
+      "color": [
+        4.160652145317032,
+        3.3285217162536256,
+        2.496391287190219
+      ]
+    },
+    "hair_light_13": {
+      "type": "emissive",
+      "color": [
+        3.59575312053388,
+        2.876602496427104,
+        2.157451872320328
+      ]
+    },
+    "hair_light_14": {
+      "type": "emissive",
+      "color": [
+        3.0728657744444767,
+        2.458292619555581,
+        1.843719464666686
+      ]
+    },
+    "hair_light_15": {
+      "type": "emissive",
+      "color": [
+        2.5967047991129966,
+        2.0773638392903973,
+        1.558022879467798
+      ]
+    },
+    "hair_light_16": {
+      "type": "emissive",
+      "color": [
+        2.169835633005185,
+        1.7358685064041481,
+        1.3019013798031112
+      ]
+    },
+    "hair_light_17": {
+      "type": "emissive",
+      "color": [
+        1.7929012055011864,
+        1.4343209644009491,
+        1.075740723300712
+      ]
+    },
+    "hair_light_18": {
+      "type": "emissive",
+      "color": [
+        1.4649106878233011,
+        1.171928550258641,
+        0.8789464126939808
+      ]
+    },
+    "hair_light_19": {
+      "type": "emissive",
+      "color": [
+        1.1835625147993594,
+        0.9468500118394876,
+        0.7101375088796157
+      ]
+    },
+    "hair_light_20": {
+      "type": "emissive",
+      "color": [
+        0.9455761777586198,
+        0.7564609422068959,
+        0.5673457066551719
+      ]
+    },
+    "hair_light_21": {
+      "type": "emissive",
+      "color": [
+        0.7470111922068589,
+        0.5976089537654871,
+        0.44820671532411527
+      ]
+    },
+    "hair_light_22": {
+      "type": "emissive",
+      "color": [
+        0.5835565676155949,
+        0.4668452540924759,
+        0.3501339405693569
+      ]
+    },
+    "hair_light_23": {
+      "type": "emissive",
+      "color": [
+        0.4507794191564147,
+        0.36062353532513175,
+        0.2704676514938488
+      ]
+    },
+    "hair_light_24": {
+      "type": "emissive",
+      "color": [
+        0.3443265126825426,
+        0.2754612101460341,
+        0.20659590760952556
+      ]
+    },
+    "hair_light_25": {
+      "type": "emissive",
+      "color": [
+        0.26007710040571946,
+        0.20806168032457556,
+        0.15604626024343166
+      ]
+    },
+    "hair_light_26": {
+      "type": "emissive",
+      "color": [
+        0.19424910706133477,
+        0.15539928564906783,
+        0.11654946423680088
+      ]
+    },
+    "hair_light_27": {
+      "type": "emissive",
+      "color": [
+        0.143463431202008,
+        0.11477074496160639,
+        0.08607805872120479
+      ]
+    },
+    "side_bounce_00": {
+      "type": "emissive",
+      "color": [
+        34.95092729120061,
+        14.978968839085972,
+        4.493690651725792
+      ]
+    },
+    "side_bounce_01": {
+      "type": "emissive",
+      "color": [
+        34.560814468982755,
+        14.811777629564038,
+        4.443533288869212
+      ]
+    },
+    "side_bounce_02": {
+      "type": "emissive",
+      "color": [
+        33.793603224904075,
+        14.482972810673175,
+        4.344891843201952
+      ]
+    },
+    "side_bounce_03": {
+      "type": "emissive",
+      "color": [
+        32.67460143209888,
+        14.003400613756664,
+        4.201020184127
+      ]
+    },
+    "side_bounce_04": {
+      "type": "emissive",
+      "color": [
+        31.24002428393156,
+        13.388581835970669,
+        4.0165745507912005
+      ]
+    },
+    "side_bounce_05": {
+      "type": "emissive",
+      "color": [
+        29.53504880860519,
+        12.657878060830797,
+        3.7973634182492386
+      ]
+    },
+    "side_bounce_06": {
+      "type": "emissive",
+      "color": [
+        27.611454770807345,
+        11.83348061606029,
+        3.5500441848180873
+      ]
+    },
+    "side_bounce_07": {
+      "type": "emissive",
+      "color": [
+        25.52502353223531,
+        10.939295799529418,
+        3.2817887398588255
+      ]
+    },
+    "side_bounce_08": {
+      "type": "emissive",
+      "color": [
+        23.33287633652298,
+        9.999804144224134,
+        2.99994124326724
+      ]
+    },
+    "side_bounce_09": {
+      "type": "emissive",
+      "color": [
+        21.09092724134532,
+        9.038968817719423,
+        2.711690645315827
+      ]
+    },
+    "side_bounce_10": {
+      "type": "emissive",
+      "color": [
+        18.851605100507427,
+        8.079259328788897,
+        2.423777798636669
+      ]
+    },
+    "side_bounce_11": {
+      "type": "emissive",
+      "color": [
+        16.661966612411174,
+        7.140842833890503,
+        2.142252850167151
+      ]
+    },
+    "side_bounce_12": {
+      "type": "emissive",
+      "color": [
+        14.562282508609613,
+        6.240978217975548,
+        1.8722934653926644
+      ]
+    },
+    "side_bounce_13": {
+      "type": "emissive",
+      "color": [
+        12.58513592186858,
+        5.39362968080082,
+        1.618088904240246
+      ]
+    },
+    "side_bounce_14": {
+      "type": "emissive",
+      "color": [
+        10.755030210555669,
+        4.609298661666715,
+        1.3827895985000145
+      ]
+    },
+    "side_bounce_15": {
+      "type": "emissive",
+      "color": [
+        9.088466796895489,
+        3.8950571986694946,
+        1.1685171596008486
+      ]
+    },
+    "side_bounce_16": {
+      "type": "emissive",
+      "color": [
+        7.594424715518148,
+        3.2547534495077777,
+        0.9764260348523334
+      ]
+    },
+    "side_bounce_17": {
+      "type": "emissive",
+      "color": [
+        6.275154219254152,
+        2.6893518082517796,
+        0.8068055424755339
+      ]
+    },
+    "side_bounce_18": {
+      "type": "emissive",
+      "color": [
+        5.127187407381554,
+        2.1973660317349517,
+        0.6592098095204856
+      ]
+    },
+    "side_bounce_19": {
+      "type": "emissive",
+      "color": [
+        4.142468801797758,
+        1.7753437721990393,
+        0.5326031316597117
+      ]
+    },
+    "side_bounce_20": {
+      "type": "emissive",
+      "color": [
+        3.3095166221551695,
+        1.4183642666379297,
+        0.42550927999137894
+      ]
+    },
+    "side_bounce_21": {
+      "type": "emissive",
+      "color": [
+        2.614539172724006,
+        1.1205167883102882,
+        0.3361550364930865
+      ]
+    },
+    "side_bounce_22": {
+      "type": "emissive",
+      "color": [
+        2.042447986654582,
+        0.8753348514233923,
+        0.2626004554270177
+      ]
+    },
+    "side_bounce_23": {
+      "type": "emissive",
+      "color": [
+        1.5777279670474513,
+        0.676169128734622,
+        0.2028507386203866
+      ]
+    },
+    "side_bounce_24": {
+      "type": "emissive",
+      "color": [
+        1.205142794388899,
+        0.5164897690238139,
+        0.15494693070714416
+      ]
+    },
+    "side_bounce_25": {
+      "type": "emissive",
+      "color": [
+        0.910269851420018,
+        0.39011565060857917,
+        0.11703469518257376
+      ]
+    },
+    "side_bounce_26": {
+      "type": "emissive",
+      "color": [
+        0.6798718747146717,
+        0.29137366059200215,
+        0.08741209817760065
+      ]
+    },
+    "side_bounce_27": {
+      "type": "emissive",
+      "color": [
+        0.502122009207028,
+        0.21519514680301197,
+        0.0645585440409036
+      ]
+    },
+    "ivory_glaze": {
+      "type": "mirror",
+      "color": [
+        0.071,
+        0.061,
+        0.05
+      ],
+      "opacity": 0.31
+    }
+  },
+  "objects": [
+    {
+      "mesh": "assets/table__stage.obj",
+      "material": "stage",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/backdrop__dark_back.obj",
+      "material": "dark_back",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/inlaid_board__maple.obj",
+      "material": "maple",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/inlaid_board__walnut.obj",
+      "material": "walnut",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/board_finish__board_polish.obj",
+      "material": "board_polish",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/king_turning__ebony.obj",
+      "material": "ebony",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/king_varnish__lacquer.obj",
+      "material": "lacquer",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/king_cross__ebony.obj",
+      "material": "ebony",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/king_cross_edge__ebony.obj",
+      "material": "ebony",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/queen_turning__ivory.obj",
+      "material": "ivory",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/queen_crown__ivory.obj",
+      "material": "ivory",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/queen_pearls__ivory.obj",
+      "material": "ivory",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/queen_finial__ivory.obj",
+      "material": "ivory",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/queen_orb__ivory.obj",
+      "material": "ivory",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/knight_foot__ivory.obj",
+      "material": "ivory",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/knight_neck__ivory.obj",
+      "material": "ivory",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/knight_face__ivory.obj",
+      "material": "ivory",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/knight_ears__ivory.obj",
+      "material": "ivory",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/knight_eyes__iron.obj",
+      "material": "iron",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/knight_mane__ivory.obj",
+      "material": "ivory",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/bishop_turning__ivory.obj",
+      "material": "ivory",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/bishop_slit__iron.obj",
+      "material": "iron",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/bishop_finial__ivory.obj",
+      "material": "ivory",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/clock_case__oxblood.obj",
+      "material": "oxblood",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/dial_bezels__brass.obj",
+      "material": "brass",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/dial_faces__clock_dial.obj",
+      "material": "clock_dial",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/clock_buttons__brass.obj",
+      "material": "brass",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/gold_softbox__gold_softbox_00.obj",
+      "material": "gold_softbox_00",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/gold_softbox__gold_softbox_01.obj",
+      "material": "gold_softbox_01",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/gold_softbox__gold_softbox_02.obj",
+      "material": "gold_softbox_02",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/gold_softbox__gold_softbox_03.obj",
+      "material": "gold_softbox_03",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/gold_softbox__gold_softbox_04.obj",
+      "material": "gold_softbox_04",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/gold_softbox__gold_softbox_05.obj",
+      "material": "gold_softbox_05",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/gold_softbox__gold_softbox_06.obj",
+      "material": "gold_softbox_06",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/gold_softbox__gold_softbox_07.obj",
+      "material": "gold_softbox_07",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/gold_softbox__gold_softbox_08.obj",
+      "material": "gold_softbox_08",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/gold_softbox__gold_softbox_09.obj",
+      "material": "gold_softbox_09",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/gold_softbox__gold_softbox_10.obj",
+      "material": "gold_softbox_10",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/gold_softbox__gold_softbox_11.obj",
+      "material": "gold_softbox_11",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/gold_softbox__gold_softbox_12.obj",
+      "material": "gold_softbox_12",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/gold_softbox__gold_softbox_13.obj",
+      "material": "gold_softbox_13",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/gold_softbox__gold_softbox_14.obj",
+      "material": "gold_softbox_14",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/gold_softbox__gold_softbox_15.obj",
+      "material": "gold_softbox_15",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/gold_softbox__gold_softbox_16.obj",
+      "material": "gold_softbox_16",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/gold_softbox__gold_softbox_17.obj",
+      "material": "gold_softbox_17",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/gold_softbox__gold_softbox_18.obj",
+      "material": "gold_softbox_18",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/gold_softbox__gold_softbox_19.obj",
+      "material": "gold_softbox_19",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/gold_softbox__gold_softbox_20.obj",
+      "material": "gold_softbox_20",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/gold_softbox__gold_softbox_21.obj",
+      "material": "gold_softbox_21",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/gold_softbox__gold_softbox_22.obj",
+      "material": "gold_softbox_22",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/gold_softbox__gold_softbox_23.obj",
+      "material": "gold_softbox_23",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/gold_softbox__gold_softbox_24.obj",
+      "material": "gold_softbox_24",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/gold_softbox__gold_softbox_25.obj",
+      "material": "gold_softbox_25",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/gold_softbox__gold_softbox_26.obj",
+      "material": "gold_softbox_26",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/gold_softbox__gold_softbox_27.obj",
+      "material": "gold_softbox_27",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/cool_softbox__cool_softbox_00.obj",
+      "material": "cool_softbox_00",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/cool_softbox__cool_softbox_01.obj",
+      "material": "cool_softbox_01",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/cool_softbox__cool_softbox_02.obj",
+      "material": "cool_softbox_02",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/cool_softbox__cool_softbox_03.obj",
+      "material": "cool_softbox_03",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/cool_softbox__cool_softbox_04.obj",
+      "material": "cool_softbox_04",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/cool_softbox__cool_softbox_05.obj",
+      "material": "cool_softbox_05",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/cool_softbox__cool_softbox_06.obj",
+      "material": "cool_softbox_06",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/cool_softbox__cool_softbox_07.obj",
+      "material": "cool_softbox_07",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/cool_softbox__cool_softbox_08.obj",
+      "material": "cool_softbox_08",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/cool_softbox__cool_softbox_09.obj",
+      "material": "cool_softbox_09",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/cool_softbox__cool_softbox_10.obj",
+      "material": "cool_softbox_10",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/cool_softbox__cool_softbox_11.obj",
+      "material": "cool_softbox_11",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/cool_softbox__cool_softbox_12.obj",
+      "material": "cool_softbox_12",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/cool_softbox__cool_softbox_13.obj",
+      "material": "cool_softbox_13",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/cool_softbox__cool_softbox_14.obj",
+      "material": "cool_softbox_14",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/cool_softbox__cool_softbox_15.obj",
+      "material": "cool_softbox_15",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/cool_softbox__cool_softbox_16.obj",
+      "material": "cool_softbox_16",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/cool_softbox__cool_softbox_17.obj",
+      "material": "cool_softbox_17",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/cool_softbox__cool_softbox_18.obj",
+      "material": "cool_softbox_18",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/cool_softbox__cool_softbox_19.obj",
+      "material": "cool_softbox_19",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/cool_softbox__cool_softbox_20.obj",
+      "material": "cool_softbox_20",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/cool_softbox__cool_softbox_21.obj",
+      "material": "cool_softbox_21",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/cool_softbox__cool_softbox_22.obj",
+      "material": "cool_softbox_22",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/cool_softbox__cool_softbox_23.obj",
+      "material": "cool_softbox_23",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/cool_softbox__cool_softbox_24.obj",
+      "material": "cool_softbox_24",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/cool_softbox__cool_softbox_25.obj",
+      "material": "cool_softbox_25",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/cool_softbox__cool_softbox_26.obj",
+      "material": "cool_softbox_26",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/cool_softbox__cool_softbox_27.obj",
+      "material": "cool_softbox_27",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/hair_light__hair_light_00.obj",
+      "material": "hair_light_00",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/hair_light__hair_light_01.obj",
+      "material": "hair_light_01",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/hair_light__hair_light_02.obj",
+      "material": "hair_light_02",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/hair_light__hair_light_03.obj",
+      "material": "hair_light_03",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/hair_light__hair_light_04.obj",
+      "material": "hair_light_04",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/hair_light__hair_light_05.obj",
+      "material": "hair_light_05",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/hair_light__hair_light_06.obj",
+      "material": "hair_light_06",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/hair_light__hair_light_07.obj",
+      "material": "hair_light_07",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/hair_light__hair_light_08.obj",
+      "material": "hair_light_08",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/hair_light__hair_light_09.obj",
+      "material": "hair_light_09",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/hair_light__hair_light_10.obj",
+      "material": "hair_light_10",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/hair_light__hair_light_11.obj",
+      "material": "hair_light_11",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/hair_light__hair_light_12.obj",
+      "material": "hair_light_12",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/hair_light__hair_light_13.obj",
+      "material": "hair_light_13",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/hair_light__hair_light_14.obj",
+      "material": "hair_light_14",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/hair_light__hair_light_15.obj",
+      "material": "hair_light_15",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/hair_light__hair_light_16.obj",
+      "material": "hair_light_16",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/hair_light__hair_light_17.obj",
+      "material": "hair_light_17",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/hair_light__hair_light_18.obj",
+      "material": "hair_light_18",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/hair_light__hair_light_19.obj",
+      "material": "hair_light_19",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/hair_light__hair_light_20.obj",
+      "material": "hair_light_20",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/hair_light__hair_light_21.obj",
+      "material": "hair_light_21",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/hair_light__hair_light_22.obj",
+      "material": "hair_light_22",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/hair_light__hair_light_23.obj",
+      "material": "hair_light_23",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/hair_light__hair_light_24.obj",
+      "material": "hair_light_24",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/hair_light__hair_light_25.obj",
+      "material": "hair_light_25",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/hair_light__hair_light_26.obj",
+      "material": "hair_light_26",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/hair_light__hair_light_27.obj",
+      "material": "hair_light_27",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/side_bounce__side_bounce_00.obj",
+      "material": "side_bounce_00",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/side_bounce__side_bounce_01.obj",
+      "material": "side_bounce_01",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/side_bounce__side_bounce_02.obj",
+      "material": "side_bounce_02",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/side_bounce__side_bounce_03.obj",
+      "material": "side_bounce_03",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/side_bounce__side_bounce_04.obj",
+      "material": "side_bounce_04",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/side_bounce__side_bounce_05.obj",
+      "material": "side_bounce_05",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/side_bounce__side_bounce_06.obj",
+      "material": "side_bounce_06",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/side_bounce__side_bounce_07.obj",
+      "material": "side_bounce_07",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/side_bounce__side_bounce_08.obj",
+      "material": "side_bounce_08",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/side_bounce__side_bounce_09.obj",
+      "material": "side_bounce_09",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/side_bounce__side_bounce_10.obj",
+      "material": "side_bounce_10",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/side_bounce__side_bounce_11.obj",
+      "material": "side_bounce_11",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/side_bounce__side_bounce_12.obj",
+      "material": "side_bounce_12",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/side_bounce__side_bounce_13.obj",
+      "material": "side_bounce_13",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/side_bounce__side_bounce_14.obj",
+      "material": "side_bounce_14",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/side_bounce__side_bounce_15.obj",
+      "material": "side_bounce_15",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/side_bounce__side_bounce_16.obj",
+      "material": "side_bounce_16",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/side_bounce__side_bounce_17.obj",
+      "material": "side_bounce_17",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/side_bounce__side_bounce_18.obj",
+      "material": "side_bounce_18",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/side_bounce__side_bounce_19.obj",
+      "material": "side_bounce_19",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/side_bounce__side_bounce_20.obj",
+      "material": "side_bounce_20",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/side_bounce__side_bounce_21.obj",
+      "material": "side_bounce_21",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/side_bounce__side_bounce_22.obj",
+      "material": "side_bounce_22",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/side_bounce__side_bounce_23.obj",
+      "material": "side_bounce_23",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/side_bounce__side_bounce_24.obj",
+      "material": "side_bounce_24",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/side_bounce__side_bounce_25.obj",
+      "material": "side_bounce_25",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/side_bounce__side_bounce_26.obj",
+      "material": "side_bounce_26",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/side_bounce__side_bounce_27.obj",
+      "material": "side_bounce_27",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/queen_turning_finish__ivory_glaze.obj",
+      "material": "ivory_glaze",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/queen_crown_finish__ivory_glaze.obj",
+      "material": "ivory_glaze",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/queen_pearls_finish__ivory_glaze.obj",
+      "material": "ivory_glaze",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/queen_finial_finish__ivory_glaze.obj",
+      "material": "ivory_glaze",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/queen_orb_finish__ivory_glaze.obj",
+      "material": "ivory_glaze",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/knight_foot_finish__ivory_glaze.obj",
+      "material": "ivory_glaze",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/knight_neck_finish__ivory_glaze.obj",
+      "material": "ivory_glaze",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/knight_face_finish__ivory_glaze.obj",
+      "material": "ivory_glaze",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/bishop_turning_finish__ivory_glaze.obj",
+      "material": "ivory_glaze",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": "assets/bishop_finial_finish__ivory_glaze.obj",
+      "material": "ivory_glaze",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "lights": [
+    {
+      "type": "point",
+      "position": [
+        -6.8,
+        6.8,
+        -1.4
+      ],
+      "intensity": [
+        10350.0,
+        5328.333333333334,
+        2146.666666666667
+      ]
+    },
+    {
+      "type": "point",
+      "position": [
+        -4.0,
+        5.3,
+        3.5
+      ],
+      "intensity": [
+        1418.3333333333335,
+        1035.0,
+        747.5
+      ]
+    },
+    {
+      "type": "point",
+      "position": [
+        -12,
+        5.6,
+        -6.9
+      ],
+      "intensity": [
+        4370.0,
+        2273.166666666667,
+        862.5
+      ]
+    },
+    {
+      "type": "point",
+      "position": [
+        2.6,
+        4.4,
+        5.0
+      ],
+      "intensity": [
+        613.3333333333334,
+        709.1666666666667,
+        977.5
+      ]
+    },
+    {
+      "type": "point",
+      "position": [
+        -7.6,
+        6.4,
+        -10.8
+      ],
+      "intensity": [
+        1993.3333333333335,
+        1311.0,
+        766.6666666666667
+      ]
+    },
+    {
+      "type": "point",
+      "position": [
+        3.5,
+        4.0,
+        -12.5
+      ],
+      "intensity": [
+        594.1666666666667,
+        368.0,
+        199.33333333333334
+      ]
+    }
+  ]
+}

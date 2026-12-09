@@ -1,4 +1,4 @@
-#include "io/assets.h"
+#include "scene/assets.h"
 #include "factories.h"
 World make_texture_scene(const std::string& resource_root) {
     World world;

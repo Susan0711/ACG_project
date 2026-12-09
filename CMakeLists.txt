@@ -15,98 +15,64 @@ add_library(geometry src/core/geometry.cpp)
 target_include_directories(geometry PUBLIC src)
 target_compile_features(geometry PUBLIC cxx_std_17)
 
-add_library(acceleration src/acceleration/bvh.cpp)
+add_library(acceleration src/accel/bvh_sah.cpp)
 target_link_libraries(acceleration PUBLIC geometry)
 
-add_library(textures src/textures/texture.cpp)
-target_include_directories(textures PUBLIC src)
+add_library(scene_runtime
+  src/scene/world.cpp src/scene/camera.cpp src/scene/environment.cpp src/scene/texture.cpp)
+target_link_libraries(scene_runtime PUBLIC acceleration)
 
-add_library(materials src/materials/material.cpp)
+add_library(textures src/cpu/textures/texture.cpp)
+target_link_libraries(textures PUBLIC scene_runtime)
+
+add_library(materials src/cpu/materials/material.cpp)
 target_link_libraries(materials PUBLIC textures)
 
+add_library(film src/film/film.cpp)
+target_include_directories(film PUBLIC src)
+
+add_library(scene_input src/scene/assets.cpp src/scene/scene_loader.cpp src/scene/material_reader.cpp)
+target_include_directories(scene_input SYSTEM PRIVATE src/common/third_party)
+target_link_libraries(scene_input PUBLIC scene_runtime)
+
 add_library(tracer
-  src/io/assets.cpp
-  src/lighting/environment.cpp src/lighting/lights.cpp
-  src/world.cpp src/render_scene.cpp
-  src/render/path_integrator.cpp src/render/direct_lighting.cpp src/render/medium.cpp
-  src/render/camera.cpp src/render/film.cpp src/render/render.cpp)
-target_link_libraries(tracer PUBLIC acceleration materials Threads::Threads)
+  src/cpu/render.cpp src/cpu/path_integrator.cpp src/cpu/direct_lighting.cpp src/cpu/surface.cpp
+  src/cpu/camera.cpp src/cpu/medium.cpp src/cpu/lighting/environment.cpp src/cpu/lighting/lights.cpp)
+target_link_libraries(tracer PUBLIC materials scene_runtime film PRIVATE Threads::Threads)
 
-add_executable(normal_preview src/test/normal_main.cpp)
+add_executable(normal_preview apps/offline/normal_main.cpp)
 target_link_libraries(normal_preview PRIVATE geometry)
-add_library(scene_input src/scene_init.cpp src/materials/material_reader.cpp)
-target_include_directories(scene_input SYSTEM PRIVATE third_party)
-target_link_libraries(scene_input PUBLIC tracer)
-add_executable(path_tracer src/main.cpp)
-target_link_libraries(path_tracer PRIVATE scene_input)
+add_executable(path_tracer apps/offline/main.cpp apps/offline/options.cpp)
+target_link_libraries(path_tracer PRIVATE scene_input tracer)
 
-option(ACG_CUDA "Build the CUDA closest-hit backend" OFF)
+add_executable(bvh_compare EXCLUDE_FROM_ALL apps/bench/main.cpp tests/parity/bvh_compare.cpp)
+target_include_directories(bvh_compare PRIVATE tests/parity)
+target_link_libraries(bvh_compare PRIVATE scene_input tracer)
+
+option(ACG_VIEWER "Build the Q9 interactive viewer (planned)" OFF)
+if(ACG_VIEWER)
+  message(FATAL_ERROR "The Q9 viewer is reserved for milestone M2. Its interactive frontend is not implemented yet.")
+endif()
+
+option(ACG_CUDA "Build the CUDA wavefront renderer" OFF)
 if(ACG_CUDA)
   enable_language(CUDA)
-  find_package(OpenMP REQUIRED COMPONENTS CXX)
-  add_library(cuda_bvh src/acceleration/bvh_cuda.cu)
+  add_library(cuda_bvh src/accel/traversal.cu)
   set_target_properties(cuda_bvh PROPERTIES CUDA_STANDARD 17 CUDA_STANDARD_REQUIRED ON)
   target_compile_options(cuda_bvh PRIVATE "$<$<COMPILE_LANGUAGE:CUDA>:--fmad=false>")
-  target_link_libraries(cuda_bvh PUBLIC acceleration PRIVATE materials)
-  add_library(wavefront src/render/wavefront.cpp src/render/device_scene.cu src/render/wavefront_cuda.cu)
+  target_link_libraries(cuda_bvh PUBLIC acceleration)
+  add_library(wavefront
+    src/gpu/renderer.cu src/gpu/device_scene.cu
+    src/gpu/kernels/generate.cu src/gpu/kernels/intersect.cu src/gpu/kernels/shade.cu
+    src/gpu/kernels/shadow.cu src/gpu/kernels/accumulate.cu)
   set_target_properties(wavefront PROPERTIES CUDA_STANDARD 17 CUDA_STANDARD_REQUIRED ON)
   target_compile_options(wavefront PRIVATE "$<$<COMPILE_LANGUAGE:CUDA>:--fmad=false>")
-  target_link_libraries(wavefront PUBLIC tracer cuda_bvh PRIVATE OpenMP::OpenMP_CXX)
+  target_link_libraries(wavefront PUBLIC film cuda_bvh PRIVATE scene_runtime)
   target_compile_definitions(path_tracer PRIVATE ACG_CUDA=1)
   target_link_libraries(path_tracer PRIVATE wavefront)
 endif()
 
 include(CTest)
 if(BUILD_TESTING)
-  if(ACG_CUDA)
-    add_executable(cuda_bvh_tests tests/cuda_bvh_tests.cpp)
-    target_link_libraries(cuda_bvh_tests PRIVATE cuda_bvh)
-    add_test(NAME cuda_bvh COMMAND cuda_bvh_tests)
-    add_executable(cuda_bounce_compare tests/cuda_bounce_compare.cu)
-    set_target_properties(cuda_bounce_compare PROPERTIES CUDA_STANDARD 17 CUDA_STANDARD_REQUIRED ON)
-    target_link_libraries(cuda_bounce_compare PRIVATE wavefront scene_input)
-    add_test(NAME cuda_bounce COMMAND cuda_bounce_compare)
-    set_tests_properties(cuda_bounce PROPERTIES WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
-    add_executable(cuda_wavefront_tests tests/cuda_wavefront_tests.cpp)
-    target_link_libraries(cuda_wavefront_tests PRIVATE wavefront scene_input)
-    add_test(NAME cuda_wavefront COMMAND cuda_wavefront_tests)
-    set_tests_properties(cuda_wavefront PROPERTIES WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
-  endif()
-  add_executable(bvh_compare EXCLUDE_FROM_ALL tests/bvh_compare.cpp)
-  target_link_libraries(bvh_compare PRIVATE scene_input)
-  add_executable(mis_compare EXCLUDE_FROM_ALL tests/mis_compare.cpp)
-  target_link_libraries(mis_compare PRIVATE scene_input)
-
-  add_library(scene_library
-    tests/scenes/cornell.cpp tests/scenes/forest.cpp tests/scenes/forest_v03.cpp tests/scenes/forest_v05.cpp
-    tests/scenes/catalog.cpp tests/scenes/texture_scene.cpp tests/scenes/effect_scenes.cpp tests/scenes/sampling_scene.cpp)
-  target_link_libraries(scene_library PUBLIC tracer)
-
-  function(add_renderer_test name library)
-    add_executable(${name}_tests tests/${name}_tests.cpp)
-    target_link_libraries(${name}_tests PRIVATE ${library})
-    add_test(NAME ${name} COMMAND ${name}_tests)
-    set_tests_properties(${name} PROPERTIES WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
-  endfunction()
-  add_renderer_test(geometry geometry)
-  add_renderer_test(tracer scene_library)
-  add_renderer_test(principled scene_input)
-  target_include_directories(principled_tests SYSTEM PRIVATE third_party)
-  add_renderer_test(coated scene_input)
-  target_include_directories(coated_tests SYSTEM PRIVATE third_party)
-  add_renderer_test(pipeline scene_input)
-  add_renderer_test(mipmap scene_input)
-  add_renderer_test(toon scene_input)
-  target_include_directories(toon_tests SYSTEM PRIVATE third_party)
-  add_renderer_test(dispersion scene_input)
-  target_include_directories(dispersion_tests SYSTEM PRIVATE third_party)
-  add_renderer_test(effects tracer)
-  add_renderer_test(height_medium scene_input)
-  add_renderer_test(render scene_library)
-  add_renderer_test(environment scene_library)
-  add_renderer_test(catalog scene_library)
-  add_renderer_test(basic tracer)
-  add_test(NAME scene_file COMMAND "${CMAKE_COMMAND}"
-    "-DTRACER=$<TARGET_FILE:path_tracer>" "-DPROJECT_DIR=${CMAKE_CURRENT_SOURCE_DIR}"
-    -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/scene_file.cmake")
+  include(tests/targets.cmake)
 endif()
